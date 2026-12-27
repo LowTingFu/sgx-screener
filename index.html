@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SGX Price Action Screener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M6 22l6-7 5 4 9-11' fill='none' stroke='%2334d399' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>SGX Price Action Screener</h1>
+        </div>
+        <p id="meta-subtitle" class="meta-subtitle">Loading SGX dataset...</p>
+      </div>
+
+      <div class="topbar-right">
+        <div id="sti-pill" class="sti-pill" aria-label="STI Benchmark">
+          <span class="sti-label">^STI</span>
+          <span class="sti-close">--</span>
+        </div>
+        <div class="count-pill" id="count-pill">Showing -- of --</div>
+        <button id="export-csv-btn" class="btn btn-secondary" type="button" title="Export current filtered view as CSV">
+          Export CSV
+        </button>
+      </div>
+    </header>
+
+    <section class="preset-bar" aria-label="Screener Presets">
+      <div class="preset-tabs" role="tablist">
+        <button class="preset-tab active" data-preset="all" role="tab" aria-selected="true" type="button">
+          All SGX <span class="tab-count" id="tab-count-all">--</span>
+        </button>
+        <button class="preset-tab" data-preset="near52w" role="tab" aria-selected="false" type="button">
+          Near 52W High / Breakouts <span class="tab-count" id="tab-count-near52w">--</span>
+        </button>
+        <button class="preset-tab" data-preset="momentum" role="tab" aria-selected="false" type="button">
+          Momentum Leaders <span class="tab-count" id="tab-count-momentum">--</span>
+        </button>
+        <button class="preset-tab" data-preset="rsnh" role="tab" aria-selected="false" type="button">
+          RS New High <span class="tab-count" id="tab-count-rsnh">--</span>
+        </button>
+      </div>
+
+      <div id="preset-subcontrols" class="preset-subcontrols"></div>
+    </section>
+
+    <section class="filter-bar" aria-label="Filters">
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-label">Type</span>
+          <div class="segmented" id="type-toggle">
+            <button type="button" class="seg-btn active" data-type="all">All</button>
+            <button type="button" class="seg-btn" data-type="stock">Stocks</button>
+            <button type="button" class="seg-btn" data-type="reit_trust">REITs &amp; Trusts</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Market Cap (S$)</span>
+          <div class="pill-group" id="mcap-pills">
+            <button type="button" class="pill-btn active" data-mcap="0">All</button>
+            <button type="button" class="pill-btn" data-mcap="100">≥100M</button>
+            <button type="button" class="pill-btn" data-mcap="300">≥300M</button>
+            <button type="button" class="pill-btn" data-mcap="500">≥500M</button>
+            <button type="button" class="pill-btn" data-mcap="1000">≥1B</button>
+            <button type="button" class="pill-btn" data-mcap="5000">≥5B</button>
+          </div>
+          <label class="custom-mcap-wrap" title="Custom minimum market cap in S$ millions">
+            <input type="number" id="custom-mcap" class="num-input mcap-input" min="0" step="10" placeholder="Custom M" />
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Min RS</span>
+          <div class="rs-inputs">
+            <label class="mini-field"><span>12M</span><input type="number" id="min-rs-12m" class="num-input" min="1" max="99" placeholder="--" /></label>
+            <label class="mini-field"><span>3M</span><input type="number" id="min-rs-3m" class="num-input" min="1" max="99" placeholder="--" /></label>
+            <label class="mini-field"><span>1M</span><input type="number" id="min-rs-1m" class="num-input" min="1" max="99" placeholder="--" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row filter-row-secondary">
+        <div class="filter-group">
+          <span class="filter-label">Avg Val 20D</span>
+          <div class="pill-group" id="val-pills">
+            <button type="button" class="pill-btn active" data-val="0">Any</button>
+            <button type="button" class="pill-btn" data-val="50000">≥S$50K</button>
+            <button type="button" class="pill-btn" data-val="200000">≥S$200K</button>
+            <button type="button" class="pill-btn" data-val="1000000">≥S$1M</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Board</span>
+          <select id="board-select" class="select-input">
+            <option value="all">All Boards</option>
+            <option value="Mainboard">Mainboard</option>
+            <option value="Catalist">Catalist</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Sector</span>
+          <select id="sector-select" class="select-input">
+            <option value="all">All Sectors</option>
+          </select>
+        </div>
+
+        <div class="filter-group search-group">
+          <input type="search" id="search-input" class="search-input" placeholder="Search ticker or name (e.g. D05, DBS, CICT)..." autocomplete="off" />
+        </div>
+
+        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+    </section>
+
+    <main class="table-card">
+      <div class="table-scroll" id="table-scroll">
+        <table class="screener-table" id="screener-table">
+          <thead>
+            <tr>
+              <th class="col-ticker sticky-col sortable" data-sort="code">Ticker</th>
+              <th class="col-name sortable" data-sort="name">Name / Sector</th>
+              <th class="col-num sortable" data-sort="close">Price</th>
+              <th class="col-rs sortable" data-sort="rs_12m" title="IBD-style weighted 12M RS (40% recent Q, 20% prior 3 Qs), ranked 1-99">12M RS</th>
+              <th class="col-rs sortable" data-sort="rs_3m" title="3-Month (63 sessions) RS ranked 1-99">3M RS</th>
+              <th class="col-rs sortable" data-sort="rs_1m" title="1-Month (21 sessions) RS ranked 1-99">1M RS</th>
+              <th class="col-signals">Signals</th>
+              <th class="col-num sortable" data-sort="pct_from_52w_high">% from 52W H</th>
+              <th class="col-num sortable" data-sort="chg_1d">1D %</th>
+              <th class="col-num sortable" data-sort="chg_1w">1W %</th>
+              <th class="col-num sortable" data-sort="chg_2w">2W %</th>
+              <th class="col-num sortable" data-sort="chg_1m">1M %</th>
+              <th class="col-num sortable" data-sort="chg_3m">3M %</th>
+              <th class="col-num sortable" data-sort="market_cap_sgd">Mkt Cap</th>
+              <th class="col-num sortable" data-sort="avg_val_20d_sgd">Avg Val 20D</th>
+              <th class="col-spark">60D Trend</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="16" class="loading-cell">Loading SGX screener data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="empty-state" class="empty-state hidden"></div>
+    </main>
+
+    <footer class="footer">
+      <span>Sources: SGX Securities API (universe) · TradingView SGX Scanner (market cap &amp; sector) · Yahoo Finance (daily OHLCV &amp; ^STI).</span>
+      <span>Auto-refreshes weekdays 5:30 PM SGT via GitHub Actions. Click any ticker to open TradingView.</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
