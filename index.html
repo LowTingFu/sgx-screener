@@ -26,7 +26,6 @@
           <span class="sti-label">^STI</span>
           <span class="sti-close">--</span>
         </div>
-        <div class="count-pill" id="count-pill">Showing -- of --</div>
         <button id="export-csv-btn" class="btn btn-secondary" type="button" title="Export current filtered view as CSV">
           Export CSV
         </button>
@@ -66,8 +65,9 @@
         <div class="filter-group">
           <span class="filter-label">Market Cap (S$)</span>
           <div class="pill-group" id="mcap-pills">
-            <button type="button" class="pill-btn active" data-mcap="0">All</button>
+            <button type="button" class="pill-btn" data-mcap="0">All</button>
             <button type="button" class="pill-btn" data-mcap="100">≥100M</button>
+            <button type="button" class="pill-btn active" data-mcap="200">≥200M</button>
             <button type="button" class="pill-btn" data-mcap="300">≥300M</button>
             <button type="button" class="pill-btn" data-mcap="500">≥500M</button>
             <button type="button" class="pill-btn" data-mcap="1000">≥1B</button>
@@ -124,6 +124,14 @@
     </section>
 
     <main class="table-card">
+      <div class="results-bar" id="results-bar" aria-live="polite">
+        <div class="results-count-wrap">
+          <span class="results-count-num" id="results-count-num">--</span>
+          <span class="results-count-label" id="results-count-label">stocks left</span>
+          <span class="results-count-total" id="results-count-total">of --</span>
+        </div>
+        <div class="active-filters" id="active-filters"></div>
+      </div>
       <div class="table-scroll" id="table-scroll">
         <table class="screener-table" id="screener-table">
           <thead>

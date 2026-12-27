@@ -2,6 +2,7 @@
   "use strict";
 
   var DATA_URL = "data/sgx_screener.json";
+  var DEFAULT_MCAP_M = 200;
 
   var state = {
     meta: null,
@@ -11,7 +12,7 @@
     momentumTf: "chg_1m",    // chg_1d | chg_1w | chg_2w | chg_1m
     rsnhMode: "before_price",// before_price | all_rs_nh
     assetType: "all",        // all | stock | reit_trust
-    minMcapM: 0,             // in SGD millions
+    minMcapM: DEFAULT_MCAP_M,// in SGD millions
     minRs12m: null,
     minRs3m: null,
     minRs1m: null,
@@ -151,13 +152,20 @@
       sel.appendChild(opt);
     }
 
-    // Tab counts
-    $("tab-count-all").textContent = m.counts.with_price_data;
-    $("tab-count-near52w").textContent = m.counts.near_52w_5pct;
-    $("tab-count-momentum").textContent = state.stocks.filter(function (s) {
-      return (s.market_cap_sgd || 0) >= 1e8 && (s.avg_val_20d_sgd || 0) >= 50000;
+    // Tab counts at the default >=S$200M market cap floor
+    var defaultMcapSgd = DEFAULT_MCAP_M * 1e6;
+    $("tab-count-all").textContent = state.stocks.filter(function (s) {
+      return (s.market_cap_sgd || 0) >= defaultMcapSgd;
     }).length;
-    $("tab-count-rsnh").textContent = m.counts.rs_nh;
+    $("tab-count-near52w").textContent = state.stocks.filter(function (s) {
+      return (s.market_cap_sgd || 0) >= defaultMcapSgd && s.pct_from_52w_high != null && s.pct_from_52w_high >= -5;
+    }).length;
+    $("tab-count-momentum").textContent = state.stocks.filter(function (s) {
+      return (s.market_cap_sgd || 0) >= defaultMcapSgd && (s.avg_val_20d_sgd || 0) >= 50000;
+    }).length;
+    $("tab-count-rsnh").textContent = state.stocks.filter(function (s) {
+      return (s.market_cap_sgd || 0) >= defaultMcapSgd && s.rs_new_high;
+    }).length;
   }
 
   function renderSubcontrols() {
@@ -251,22 +259,22 @@
     });
 
     if (preset === "all") {
-      state.minMcapM = 0;
+      state.minMcapM = DEFAULT_MCAP_M;
       state.minAvgVal = 0;
       state.sortKey = "rs_12m";
       state.sortDir = "desc";
     } else if (preset === "near52w") {
-      state.minMcapM = 100;
+      state.minMcapM = DEFAULT_MCAP_M;
       state.minAvgVal = 0;
       state.sortKey = "rs_12m";
       state.sortDir = "desc";
     } else if (preset === "momentum") {
-      state.minMcapM = 100;
+      state.minMcapM = DEFAULT_MCAP_M;
       state.minAvgVal = 50000;
       state.sortKey = state.momentumTf;
       state.sortDir = "desc";
     } else if (preset === "rsnh") {
-      state.minMcapM = 100;
+      state.minMcapM = DEFAULT_MCAP_M;
       state.minAvgVal = 0;
       state.sortKey = "rs_12m";
       state.sortDir = "desc";
@@ -275,6 +283,99 @@
     syncFilterControls();
     renderSubcontrols();
     applyAndRender();
+  }
+
+  function fmtMcapLabel(m) {
+    if (m >= 1000) {
+      var b = m / 1000;
+      return "S$" + (b % 1 === 0 ? b.toFixed(0) : b.toFixed(1)) + "B";
+    }
+    return "S$" + m + "M";
+  }
+
+  function renderResultsBar(shown, total) {
+    $("results-count-num").textContent = String(shown);
+    $("results-count-label").textContent = shown === 1 ? "stock left" : "stocks left";
+    $("results-count-total").textContent = "of " + total;
+
+    var chips = [];
+    if (state.preset === "near52w") {
+      chips.push({ label: "≤" + state.near52wPct + "% of 52W H", preset: true });
+    } else if (state.preset === "momentum") {
+      var tfNames = { chg_1d: "1D", chg_1w: "1W", chg_2w: "2W", chg_1m: "1M" };
+      chips.push({ label: "Momentum: " + (tfNames[state.momentumTf] || "1M"), preset: true });
+    } else if (state.preset === "rsnh") {
+      chips.push({ label: state.rsnhMode === "before_price" ? "RS NH Pre-BO" : "All RS NH", preset: true });
+    }
+
+    if (state.assetType === "stock") {
+      chips.push({ label: "Stocks only", clearKey: "assetType" });
+    } else if (state.assetType === "reit_trust") {
+      chips.push({ label: "REITs & Trusts", clearKey: "assetType" });
+    }
+
+    if (state.minMcapM > 0) {
+      chips.push({ label: "Mkt Cap ≥ " + fmtMcapLabel(state.minMcapM), clearKey: "minMcapM" });
+    }
+    if (state.minRs12m != null) {
+      chips.push({ label: "12M RS ≥ " + state.minRs12m, clearKey: "minRs12m" });
+    }
+    if (state.minRs3m != null) {
+      chips.push({ label: "3M RS ≥ " + state.minRs3m, clearKey: "minRs3m" });
+    }
+    if (state.minRs1m != null) {
+      chips.push({ label: "1M RS ≥ " + state.minRs1m, clearKey: "minRs1m" });
+    }
+    if (state.minAvgVal > 0) {
+      chips.push({ label: "Avg Val ≥ " + fmtMoneySgd(state.minAvgVal), clearKey: "minAvgVal" });
+    }
+    if (state.board !== "all") {
+      chips.push({ label: state.board, clearKey: "board" });
+    }
+    if (state.sector !== "all") {
+      chips.push({ label: state.sector, clearKey: "sector" });
+    }
+    if (state.search.trim()) {
+      chips.push({ label: '"' + state.search.trim() + '"', clearKey: "search" });
+    }
+
+    var box = $("active-filters");
+    if (!chips.length) {
+      box.innerHTML = '<span class="no-filters-hint">No filters active</span>';
+      return;
+    }
+
+    var html = "";
+    for (var i = 0; i < chips.length; i++) {
+      var c = chips[i];
+      if (c.preset) {
+        html += '<span class="filter-chip filter-chip-preset">' + escapeHtml(c.label) + "</span>";
+      } else {
+        html +=
+          '<span class="filter-chip">' +
+          escapeHtml(c.label) +
+          '<button type="button" class="filter-chip-x" data-clear="' + c.clearKey + '" aria-label="Remove ' + escapeHtml(c.label) + '">×</button>' +
+          "</span>";
+      }
+    }
+    box.innerHTML = html;
+
+    box.querySelectorAll("[data-clear]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-clear");
+        if (k === "assetType") state.assetType = "all";
+        else if (k === "minMcapM") state.minMcapM = 0;
+        else if (k === "minRs12m") state.minRs12m = null;
+        else if (k === "minRs3m") state.minRs3m = null;
+        else if (k === "minRs1m") state.minRs1m = null;
+        else if (k === "minAvgVal") state.minAvgVal = 0;
+        else if (k === "board") state.board = "all";
+        else if (k === "sector") state.sector = "all";
+        else if (k === "search") state.search = "";
+        syncFilterControls();
+        applyAndRender();
+      });
+    });
   }
 
   function applyAndRender() {
@@ -325,7 +426,7 @@
     });
 
     state.filtered = out;
-    $("count-pill").textContent = "Showing " + out.length + " of " + state.stocks.length;
+    renderResultsBar(out.length, state.stocks.length);
 
     // Update sort arrows
     document.querySelectorAll(".screener-table thead th.sortable").forEach(function (th) {
@@ -424,7 +525,7 @@
 
   function resetAll() {
     state.assetType = "all";
-    state.minMcapM = 0;
+    state.minMcapM = DEFAULT_MCAP_M;
     state.minRs12m = null;
     state.minRs3m = null;
     state.minRs1m = null;
@@ -563,6 +664,7 @@
         state.meta = data.meta;
         state.stocks = data.stocks || [];
         renderHeader();
+        syncFilterControls();
         renderSubcontrols();
         applyAndRender();
       })
