@@ -119,7 +119,10 @@
           <input type="search" id="search-input" class="search-input" placeholder="Search ticker or name (e.g. D05, DBS, CICT)..." autocomplete="off" />
         </div>
 
-        <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+        <div class="filter-actions">
+          <button id="save-screen-btn" class="btn btn-save" type="button" title="Save the current filters and sort as a reusable screen">Save Current Filters</button>
+          <button id="reset-btn" class="btn btn-ghost" type="button">Reset</button>
+        </div>
       </div>
     </section>
 
@@ -166,6 +169,33 @@
       <span>Sources: SGX Securities API (universe) · TradingView SGX Scanner (market cap &amp; sector) · Yahoo Finance (daily OHLCV &amp; ^STI).</span>
       <span>Auto-refreshes weekdays 5:30 PM SGT via GitHub Actions. Click any ticker to open TradingView.</span>
     </footer>
+  </div>
+
+
+  <div id="screen-modal" class="modal-overlay hidden" role="presentation">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="screen-modal-title">
+      <h2 id="screen-modal-title" class="modal-title">Save current filters</h2>
+      <form id="screen-form" novalidate>
+        <label class="modal-label" for="screen-name-input">Screen name</label>
+        <input type="text" id="screen-name-input" class="modal-input" maxlength="40" placeholder="e.g. RS leaders near highs" autocomplete="off" />
+        <p id="screen-name-error" class="modal-error hidden">Please enter a name.</p>
+
+        <div id="screen-preview-wrap" class="modal-preview-wrap">
+          <span class="modal-label">Saving</span>
+          <p id="screen-preview" class="modal-preview"></p>
+        </div>
+
+        <label id="screen-default-wrap" class="modal-check">
+          <input type="checkbox" id="screen-default-check" />
+          <span>Set as default on page load</span>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" id="screen-modal-cancel" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="screen-modal-save" class="btn btn-primary">Save Screen</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="app.js"></script>

@@ -22,8 +22,23 @@
     search: "",
     sortKey: "rs_12m",
     sortDir: "desc",
-    filtered: []
+    filtered: [],
+    activeSavedId: null
   };
+
+  var SAVED_KEY = "sgx_screener_saved_screens_v1";
+  var DEFAULT_KEY = "sgx_screener_default_screen_v1";
+  var savedScreens = [];
+  var defaultScreenId = null;
+  var modalMode = "save"; // save | rename
+  var renameTargetId = null;
+  var pendingDeleteId = null;
+
+  var SCREEN_FIELDS = [
+    "preset", "near52wPct", "momentumTf", "rsnhMode",
+    "assetType", "minMcapM", "minRs12m", "minRs3m", "minRs1m",
+    "minAvgVal", "board", "sector", "search", "sortKey", "sortDir"
+  ];
 
   function $(id) {
     return document.getElementById(id);
@@ -223,6 +238,7 @@
     } else {
       box.innerHTML = "";
     }
+    appendSavedManage(box);
   }
 
   function syncFilterControls() {
@@ -251,12 +267,10 @@
   }
 
   function selectPreset(preset) {
+    state.activeSavedId = null;
+    pendingDeleteId = null;
     state.preset = preset;
-    document.querySelectorAll(".preset-tab").forEach(function (t) {
-      var active = t.getAttribute("data-preset") === preset;
-      t.classList.toggle("active", active);
-      t.setAttribute("aria-selected", active ? "true" : "false");
-    });
+    updateTabActiveStates();
 
     if (preset === "all") {
       state.minMcapM = DEFAULT_MCAP_M;
@@ -379,34 +393,8 @@
   }
 
   function applyAndRender() {
-    var q = state.search.trim().toLowerCase();
-    var minMcapSgd = state.minMcapM * 1e6;
-
     var out = state.stocks.filter(function (s) {
-      // Preset gate
-      if (state.preset === "near52w") {
-        if (s.pct_from_52w_high == null || s.pct_from_52w_high < -state.near52wPct) return false;
-      } else if (state.preset === "rsnh") {
-        if (state.rsnhMode === "before_price") {
-          if (!s.rs_nh_before_price) return false;
-        } else {
-          if (!s.rs_new_high) return false;
-        }
-      }
-
-      if (state.assetType !== "all" && s.asset_class !== state.assetType) return false;
-      if (minMcapSgd > 0 && (s.market_cap_sgd == null || s.market_cap_sgd < minMcapSgd)) return false;
-      if (state.minAvgVal > 0 && (s.avg_val_20d_sgd == null || s.avg_val_20d_sgd < state.minAvgVal)) return false;
-      if (state.minRs12m != null && (s.rs_12m == null || s.rs_12m < state.minRs12m)) return false;
-      if (state.minRs3m != null && (s.rs_3m == null || s.rs_3m < state.minRs3m)) return false;
-      if (state.minRs1m != null && (s.rs_1m == null || s.rs_1m < state.minRs1m)) return false;
-      if (state.board !== "all" && s.board !== state.board) return false;
-      if (state.sector !== "all" && s.sector !== state.sector) return false;
-      if (q) {
-        var hay = (s.code + " " + s.name + " " + (s.sgx_name || "") + " " + (s.sector || "")).toLowerCase();
-        if (hay.indexOf(q) === -1) return false;
-      }
-      return true;
+      return stockMatches(s, state);
     });
 
     var key = state.sortKey;
@@ -427,6 +415,7 @@
 
     state.filtered = out;
     renderResultsBar(out.length, state.stocks.length);
+    refreshSavedTabChrome();
 
     // Update sort arrows
     document.querySelectorAll(".screener-table thead th.sortable").forEach(function (th) {
@@ -570,12 +559,462 @@
     URL.revokeObjectURL(url);
   }
 
-  function bindEvents() {
-    document.querySelectorAll(".preset-tab").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        selectPreset(tab.getAttribute("data-preset"));
-      });
+
+  function stockMatches(s, cfg) {
+    var q = (cfg.search || "").trim().toLowerCase();
+    var minMcapSgd = (cfg.minMcapM || 0) * 1e6;
+
+    if (cfg.preset === "near52w") {
+      if (s.pct_from_52w_high == null || s.pct_from_52w_high < -cfg.near52wPct) return false;
+    } else if (cfg.preset === "rsnh") {
+      if (cfg.rsnhMode === "before_price") {
+        if (!s.rs_nh_before_price) return false;
+      } else {
+        if (!s.rs_new_high) return false;
+      }
+    }
+
+    if (cfg.assetType !== "all" && s.asset_class !== cfg.assetType) return false;
+    if (minMcapSgd > 0 && (s.market_cap_sgd == null || s.market_cap_sgd < minMcapSgd)) return false;
+    if (cfg.minAvgVal > 0 && (s.avg_val_20d_sgd == null || s.avg_val_20d_sgd < cfg.minAvgVal)) return false;
+    if (cfg.minRs12m != null && (s.rs_12m == null || s.rs_12m < cfg.minRs12m)) return false;
+    if (cfg.minRs3m != null && (s.rs_3m == null || s.rs_3m < cfg.minRs3m)) return false;
+    if (cfg.minRs1m != null && (s.rs_1m == null || s.rs_1m < cfg.minRs1m)) return false;
+    if (cfg.board !== "all" && s.board !== cfg.board) return false;
+    if (cfg.sector !== "all" && s.sector !== cfg.sector) return false;
+    if (q) {
+      var hay = (s.code + " " + s.name + " " + (s.sgx_name || "") + " " + (s.sector || "")).toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function countForScreen(screen) {
+    var n = 0;
+    for (var i = 0; i < state.stocks.length; i++) {
+      if (stockMatches(state.stocks[i], screen)) n++;
+    }
+    return n;
+  }
+
+  function captureScreenState() {
+    var snap = {};
+    for (var i = 0; i < SCREEN_FIELDS.length; i++) {
+      snap[SCREEN_FIELDS[i]] = state[SCREEN_FIELDS[i]];
+    }
+    return snap;
+  }
+
+  function sameValue(a, b) {
+    if (a == null && b == null) return true;
+    return a === b;
+  }
+
+  function screenMatchesState(screen) {
+    for (var i = 0; i < SCREEN_FIELDS.length; i++) {
+      var k = SCREEN_FIELDS[i];
+      if (!sameValue(screen[k], state[k])) return false;
+    }
+    return true;
+  }
+
+  function findSaved(id) {
+    for (var i = 0; i < savedScreens.length; i++) {
+      if (savedScreens[i].id === id) return savedScreens[i];
+    }
+    return null;
+  }
+
+  function storageGet(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) { /* private mode */ }
+  }
+
+  function storageRemove(key) {
+    try { localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function normalizeScreen(raw) {
+    if (!raw || typeof raw !== "object" || !raw.id || !raw.name) return null;
+    var presets = { all: 1, near52w: 1, momentum: 1, rsnh: 1 };
+    var screen = {
+      id: String(raw.id),
+      name: String(raw.name).trim().slice(0, 40),
+      preset: presets[raw.preset] ? raw.preset : "all",
+      near52wPct: raw.near52wPct === 10 ? 10 : 5,
+      momentumTf: ["chg_1d", "chg_1w", "chg_2w", "chg_1m"].indexOf(raw.momentumTf) !== -1 ? raw.momentumTf : "chg_1m",
+      rsnhMode: raw.rsnhMode === "all_rs_nh" ? "all_rs_nh" : "before_price",
+      assetType: ["all", "stock", "reit_trust"].indexOf(raw.assetType) !== -1 ? raw.assetType : "all",
+      minMcapM: isFinite(Number(raw.minMcapM)) ? Number(raw.minMcapM) : DEFAULT_MCAP_M,
+      minRs12m: raw.minRs12m == null || raw.minRs12m === "" ? null : Number(raw.minRs12m),
+      minRs3m: raw.minRs3m == null || raw.minRs3m === "" ? null : Number(raw.minRs3m),
+      minRs1m: raw.minRs1m == null || raw.minRs1m === "" ? null : Number(raw.minRs1m),
+      minAvgVal: isFinite(Number(raw.minAvgVal)) ? Number(raw.minAvgVal) : 0,
+      board: raw.board || "all",
+      sector: raw.sector || "all",
+      search: raw.search == null ? "" : String(raw.search),
+      sortKey: raw.sortKey || "rs_12m",
+      sortDir: raw.sortDir === "asc" ? "asc" : "desc"
+    };
+    if (!screen.name) return null;
+    if (screen.minRs12m != null && !isFinite(screen.minRs12m)) screen.minRs12m = null;
+    if (screen.minRs3m != null && !isFinite(screen.minRs3m)) screen.minRs3m = null;
+    if (screen.minRs1m != null && !isFinite(screen.minRs1m)) screen.minRs1m = null;
+    return screen;
+  }
+
+  function loadSavedScreens() {
+    savedScreens = [];
+    defaultScreenId = null;
+    try {
+      var parsed = JSON.parse(storageGet(SAVED_KEY) || "[]");
+      if (Array.isArray(parsed)) {
+        for (var i = 0; i < parsed.length; i++) {
+          var n = normalizeScreen(parsed[i]);
+          if (n) savedScreens.push(n);
+        }
+      }
+    } catch (e) {
+      savedScreens = [];
+    }
+    var def = storageGet(DEFAULT_KEY);
+    if (def && findSaved(def)) defaultScreenId = def;
+    else if (def) storageRemove(DEFAULT_KEY);
+  }
+
+  function persistSavedScreens() {
+    storageSet(SAVED_KEY, JSON.stringify(savedScreens));
+    if (defaultScreenId && findSaved(defaultScreenId)) storageSet(DEFAULT_KEY, defaultScreenId);
+    else {
+      defaultScreenId = null;
+      storageRemove(DEFAULT_KEY);
+    }
+  }
+
+  function updateTabActiveStates() {
+    document.querySelectorAll(".preset-tab").forEach(function (t) {
+      var savedId = t.getAttribute("data-saved-id");
+      var active = savedId
+        ? savedId === state.activeSavedId
+        : !state.activeSavedId && t.getAttribute("data-preset") === state.preset;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", active ? "true" : "false");
     });
+  }
+
+  function renderSavedTabs() {
+    var list = document.querySelector(".preset-tabs");
+    list.querySelectorAll(".saved-tab").forEach(function (el) { el.remove(); });
+    for (var i = 0; i < savedScreens.length; i++) {
+      var sc = savedScreens[i];
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "preset-tab saved-tab";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("data-saved-id", sc.id);
+      btn.setAttribute("aria-selected", "false");
+      btn.title = sc.name;
+      var star = sc.id === defaultScreenId
+        ? '<span class="tab-star" title="Default on page load" aria-label="Default on page load">★</span>'
+        : "";
+      btn.innerHTML =
+        star +
+        '<span class="tab-name">' + escapeHtml(sc.name) + "</span>" +
+        '<span class="tab-count">' + (state.stocks.length ? String(countForScreen(sc)) : "--") + "</span>";
+      list.appendChild(btn);
+    }
+    updateTabActiveStates();
+    refreshSavedTabChrome();
+  }
+
+  function refreshSavedTabChrome() {
+    var active = state.activeSavedId ? findSaved(state.activeSavedId) : null;
+    document.querySelectorAll(".saved-tab").forEach(function (tab) {
+      var id = tab.getAttribute("data-saved-id");
+      var sc = findSaved(id);
+      var countEl = tab.querySelector(".tab-count");
+      if (sc && countEl && state.stocks.length) countEl.textContent = String(countForScreen(sc));
+      var modified = !!(active && sc && id === active.id && !screenMatchesState(sc));
+      tab.classList.toggle("modified", modified);
+      var edited = tab.querySelector(".tab-edited");
+      if (modified && !edited) {
+        var mark = document.createElement("span");
+        mark.className = "tab-edited";
+        mark.textContent = "edited";
+        var count = tab.querySelector(".tab-count");
+        tab.insertBefore(mark, count);
+      } else if (!modified && edited) {
+        edited.remove();
+      }
+    });
+    updateTabActiveStates();
+    // Keep management controls in sync with modified state without rebuilding preset subcontrols
+    // on every keystroke unless the manage bar is present.
+    var manage = document.querySelector(".saved-manage");
+    if (active && manage) {
+      var modifiedNow = !screenMatchesState(active);
+      var updateBtn = manage.querySelector("[data-saved-action='update']");
+      if (updateBtn) updateBtn.classList.toggle("needs-update", modifiedNow);
+      var note = manage.querySelector(".saved-modified-note");
+      if (modifiedNow && !note) {
+        var n = document.createElement("span");
+        n.className = "saved-modified-note";
+        n.textContent = "Modified";
+        manage.insertBefore(n, manage.querySelector(".saved-manage-actions") || null);
+      } else if (!modifiedNow && note) {
+        note.remove();
+      }
+    }
+  }
+
+  function appendSavedManage(box) {
+    var existing = box.querySelector(".saved-manage");
+    if (existing) existing.remove();
+    var divider = box.querySelector(".sub-divider");
+    if (divider) divider.remove();
+    var screen = state.activeSavedId ? findSaved(state.activeSavedId) : null;
+    if (!screen) return;
+
+    if (box.childNodes.length) {
+      var d = document.createElement("span");
+      d.className = "sub-divider";
+      d.setAttribute("aria-hidden", "true");
+      box.appendChild(d);
+    }
+
+    var modified = !screenMatchesState(screen);
+    var isDefault = defaultScreenId === screen.id;
+    var wrap = document.createElement("div");
+    wrap.className = "saved-manage";
+
+    if (pendingDeleteId === screen.id) {
+      wrap.innerHTML =
+        '<span class="saved-manage-label">Delete <strong>' + escapeHtml(screen.name) + "</strong>?</span>" +
+        '<span class="saved-manage-actions">' +
+          '<button type="button" class="btn btn-danger btn-sm" data-saved-action="confirm-delete">Delete</button> ' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-saved-action="cancel-delete">Cancel</button>' +
+        "</span>";
+    } else {
+      wrap.innerHTML =
+        '<span class="saved-manage-label">Saved: <strong>' + escapeHtml(screen.name) + "</strong></span>" +
+        (modified ? '<span class="saved-modified-note">Modified</span>' : "") +
+        '<span class="saved-manage-actions">' +
+          '<button type="button" class="btn btn-ghost btn-sm' + (isDefault ? " is-default" : "") + '" data-saved-action="toggle-default">' +
+            (isDefault ? "★ Default" : "Set as default") +
+          "</button> " +
+          '<button type="button" class="btn btn-ghost btn-sm' + (modified ? " needs-update" : "") + '" data-saved-action="update">Update</button> ' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-saved-action="rename">Rename</button> ' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-saved-action="delete">Delete</button>' +
+        "</span>";
+    }
+    box.appendChild(wrap);
+  }
+
+  function applySavedScreen(screen) {
+    pendingDeleteId = null;
+    state.activeSavedId = screen.id;
+    for (var i = 0; i < SCREEN_FIELDS.length; i++) {
+      state[SCREEN_FIELDS[i]] = screen[SCREEN_FIELDS[i]];
+    }
+    syncFilterControls();
+    renderSubcontrols();
+    applyAndRender();
+  }
+
+  function sortLabel(key) {
+    var labels = {
+      code: "Ticker",
+      name: "Name",
+      close: "Price",
+      rs_12m: "12M RS",
+      rs_3m: "3M RS",
+      rs_1m: "1M RS",
+      pct_from_52w_high: "% from 52W H",
+      chg_1d: "1D %",
+      chg_1w: "1W %",
+      chg_2w: "2W %",
+      chg_1m: "1M %",
+      chg_3m: "3M %",
+      market_cap_sgd: "Mkt Cap",
+      avg_val_20d_sgd: "Avg Val 20D"
+    };
+    return labels[key] || key;
+  }
+
+  function describeScreen(cfg) {
+    var parts = [];
+    if (cfg.preset === "near52w") parts.push("Near 52W High ≤" + cfg.near52wPct + "%");
+    else if (cfg.preset === "momentum") {
+      var tfNames = { chg_1d: "1D", chg_1w: "1W", chg_2w: "2W", chg_1m: "1M" };
+      parts.push("Momentum Leaders (" + (tfNames[cfg.momentumTf] || "1M") + ")");
+    } else if (cfg.preset === "rsnh") {
+      parts.push(cfg.rsnhMode === "before_price" ? "RS NH Before Price" : "All RS NH");
+    } else parts.push("All SGX");
+
+    if (cfg.assetType === "stock") parts.push("Stocks only");
+    else if (cfg.assetType === "reit_trust") parts.push("REITs & Trusts");
+    if (cfg.minMcapM > 0) parts.push("Mkt Cap ≥ " + fmtMcapLabel(cfg.minMcapM));
+    if (cfg.minRs12m != null) parts.push("12M RS ≥ " + cfg.minRs12m);
+    if (cfg.minRs3m != null) parts.push("3M RS ≥ " + cfg.minRs3m);
+    if (cfg.minRs1m != null) parts.push("1M RS ≥ " + cfg.minRs1m);
+    if (cfg.minAvgVal > 0) parts.push("Avg Val ≥ " + fmtMoneySgd(cfg.minAvgVal));
+    if (cfg.board && cfg.board !== "all") parts.push(cfg.board);
+    if (cfg.sector && cfg.sector !== "all") parts.push(cfg.sector);
+    if (cfg.search && String(cfg.search).trim()) parts.push('"' + String(cfg.search).trim() + '"');
+    parts.push("Sort: " + sortLabel(cfg.sortKey) + (cfg.sortDir === "asc" ? " ▲" : " ▼"));
+    return parts.join(" · ");
+  }
+
+  function openScreenModal(mode, targetId) {
+    modalMode = mode;
+    renameTargetId = targetId || null;
+    var overlay = $("screen-modal");
+    var input = $("screen-name-input");
+    var title = $("screen-modal-title");
+    var saveBtn = $("screen-modal-save");
+    $("screen-name-error").classList.add("hidden");
+    input.classList.remove("invalid");
+
+    if (mode === "rename") {
+      var target = findSaved(targetId);
+      title.textContent = "Rename screen";
+      saveBtn.textContent = "Rename";
+      input.value = target ? target.name : "";
+      $("screen-preview-wrap").classList.add("hidden");
+      $("screen-default-wrap").classList.add("hidden");
+    } else {
+      title.textContent = "Save current filters";
+      saveBtn.textContent = "Save Screen";
+      input.value = "";
+      $("screen-preview-wrap").classList.remove("hidden");
+      $("screen-default-wrap").classList.remove("hidden");
+      $("screen-preview").textContent = describeScreen(captureScreenState());
+      $("screen-default-check").checked = false;
+    }
+
+    overlay.classList.remove("hidden");
+    setTimeout(function () {
+      input.focus();
+      input.select();
+    }, 0);
+  }
+
+  function closeScreenModal() {
+    $("screen-modal").classList.add("hidden");
+    renameTargetId = null;
+  }
+
+  function submitScreenModal() {
+    var input = $("screen-name-input");
+    var name = input.value.trim();
+    if (!name) {
+      $("screen-name-error").classList.remove("hidden");
+      input.classList.add("invalid");
+      input.focus();
+      return;
+    }
+    name = name.slice(0, 40);
+
+    if (modalMode === "rename") {
+      var target = findSaved(renameTargetId);
+      if (target) {
+        target.name = name;
+        persistSavedScreens();
+        renderSavedTabs();
+        renderSubcontrols();
+      }
+      closeScreenModal();
+      return;
+    }
+
+    var screen = captureScreenState();
+    screen.id = "s_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    screen.name = name;
+    savedScreens.push(screen);
+    if ($("screen-default-check").checked) defaultScreenId = screen.id;
+    persistSavedScreens();
+    state.activeSavedId = screen.id;
+    pendingDeleteId = null;
+    renderSavedTabs();
+    renderSubcontrols();
+    applyAndRender();
+    closeScreenModal();
+  }
+
+  function onSavedManageClick(e) {
+    var btn = e.target.closest("[data-saved-action]");
+    if (!btn) return;
+    var action = btn.getAttribute("data-saved-action");
+    var screen = state.activeSavedId ? findSaved(state.activeSavedId) : null;
+    if (!screen) return;
+
+    if (action === "toggle-default") {
+      defaultScreenId = defaultScreenId === screen.id ? null : screen.id;
+      persistSavedScreens();
+      renderSavedTabs();
+      renderSubcontrols();
+    } else if (action === "update") {
+      var snap = captureScreenState();
+      for (var i = 0; i < SCREEN_FIELDS.length; i++) {
+        screen[SCREEN_FIELDS[i]] = snap[SCREEN_FIELDS[i]];
+      }
+      persistSavedScreens();
+      renderSavedTabs();
+      renderSubcontrols();
+      applyAndRender();
+    } else if (action === "rename") {
+      openScreenModal("rename", screen.id);
+    } else if (action === "delete") {
+      pendingDeleteId = screen.id;
+      renderSubcontrols();
+    } else if (action === "cancel-delete") {
+      pendingDeleteId = null;
+      renderSubcontrols();
+    } else if (action === "confirm-delete") {
+      savedScreens = savedScreens.filter(function (sc) { return sc.id !== screen.id; });
+      if (defaultScreenId === screen.id) defaultScreenId = null;
+      state.activeSavedId = null;
+      pendingDeleteId = null;
+      persistSavedScreens();
+      renderSavedTabs();
+      renderSubcontrols();
+      applyAndRender();
+    }
+  }
+
+  function bindEvents() {
+    document.querySelector(".preset-tabs").addEventListener("click", function (e) {
+      var tab = e.target.closest(".preset-tab");
+      if (!tab) return;
+      var savedId = tab.getAttribute("data-saved-id");
+      if (savedId) {
+        var screen = findSaved(savedId);
+        if (screen) applySavedScreen(screen);
+        return;
+      }
+      selectPreset(tab.getAttribute("data-preset"));
+    });
+
+    $("save-screen-btn").addEventListener("click", function () {
+      openScreenModal("save");
+    });
+    $("screen-modal-cancel").addEventListener("click", closeScreenModal);
+    $("screen-modal").addEventListener("click", function (e) {
+      if (e.target === $("screen-modal")) closeScreenModal();
+    });
+    $("screen-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      submitScreenModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !$("screen-modal").classList.contains("hidden")) {
+        closeScreenModal();
+      }
+    });
+    $("preset-subcontrols").addEventListener("click", onSavedManageClick);
 
     document.querySelectorAll("#type-toggle .seg-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -664,9 +1103,16 @@
         state.meta = data.meta;
         state.stocks = data.stocks || [];
         renderHeader();
-        syncFilterControls();
-        renderSubcontrols();
-        applyAndRender();
+        loadSavedScreens();
+        renderSavedTabs();
+        var startup = defaultScreenId ? findSaved(defaultScreenId) : null;
+        if (startup) {
+          applySavedScreen(startup);
+        } else {
+          syncFilterControls();
+          renderSubcontrols();
+          applyAndRender();
+        }
       })
       .catch(function (err) {
         $("table-body").innerHTML =

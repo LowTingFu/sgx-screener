@@ -751,3 +751,265 @@ html, body {
     max-width: 150px;
   }
 }
+
+/* Save current filters */
+.filter-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.btn-save {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.btn-save:hover {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: var(--accent);
+  color: #e0f2fe;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #04121c;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background: #7dd3fc;
+  border-color: #7dd3fc;
+}
+
+.btn-danger {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: rgba(248, 113, 113, 0.45);
+}
+
+.btn-danger:hover {
+  background: rgba(248, 113, 113, 0.26);
+  color: #fecaca;
+}
+
+.btn-sm {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  border-radius: 6px;
+}
+
+/* Saved screen tabs */
+.preset-tab.saved-tab {
+  border-style: dashed;
+}
+
+.preset-tab.saved-tab.active {
+  border-style: solid;
+}
+
+.preset-tab.saved-tab.modified {
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.tab-star {
+  color: var(--amber);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.tab-name {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab-edited {
+  color: var(--amber);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* Saved screen management */
+.saved-manage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 3px 4px 3px 9px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.saved-manage-label {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saved-manage-label strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.saved-manage .is-default {
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.45);
+  background: var(--amber-soft);
+}
+
+.saved-manage .needs-update {
+  color: var(--amber);
+  border-color: rgba(251, 191, 36, 0.5);
+  background: var(--amber-soft);
+}
+
+.saved-modified-note {
+  font-size: 11px;
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.sub-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-bright);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(4, 8, 12, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 12px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.modal-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.modal-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.modal-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 8px 10px;
+}
+
+.modal-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.modal-input.invalid {
+  border-color: var(--red);
+}
+
+.modal-error {
+  margin: 6px 0 0;
+  color: var(--red);
+  font-size: 12px;
+}
+
+.modal-error.hidden,
+.hidden {
+  display: none;
+}
+
+.modal-preview-wrap {
+  margin-top: 12px;
+}
+
+.modal-preview {
+  margin: 0;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.modal-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 12.5px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.modal-check input {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .filter-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+  .filter-actions .btn {
+    flex: 1;
+  }
+  .tab-name {
+    max-width: 140px;
+  }
+  .saved-manage {
+    width: 100%;
+  }
+}
