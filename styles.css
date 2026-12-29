@@ -467,9 +467,7 @@ html, body {
 }
 
 .table-scroll {
-  overflow-x: auto;
-  max-height: calc(100vh - 235px);
-  min-height: 360px;
+  overflow: auto;
 }
 
 .screener-table {
@@ -726,16 +724,6 @@ html, body {
   justify-content: center;
 }
 
-/* Footer */
-.footer {
-  margin-top: 12px;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  color: var(--text-dim);
-  font-size: 11.5px;
-}
 
 @media (max-width: 768px) {
   .app-shell {
@@ -743,9 +731,6 @@ html, body {
   }
   .filter-bar {
     position: static;
-  }
-  .table-scroll {
-    max-height: none;
   }
   .name-main, .name-sub {
     max-width: 150px;
@@ -1019,3 +1004,113 @@ html, body {
 .atr-ok { background: rgba(52, 211, 153, 0.14); color: var(--green); font-weight: 600; }
 .atr-warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
 .atr-hot { background: rgba(248, 113, 113, 0.16); color: var(--red); font-weight: 600; }
+
+/* Info popover */
+.brand-block {
+  position: relative;
+}
+
+.info-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-btn {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-bright);
+  background: var(--panel);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.info-btn:hover,
+.info-btn[aria-expanded="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.info-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.info-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  width: min(360px, calc(100vw - 28px));
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.info-popover.hidden {
+  display: none;
+}
+
+.info-popover p {
+  margin: 0;
+}
+
+.info-popover p + p {
+  margin-top: 6px;
+}
+
+/* Desktop: fit the app to the window; only the table scrolls */
+@media (min-width: 769px) and (min-height: 500px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .topbar,
+  .preset-bar,
+  .filter-bar {
+    flex: 0 0 auto;
+  }
+
+  .table-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .results-bar {
+    flex: 0 0 auto;
+  }
+
+  .table-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .empty-state {
+    flex: 0 0 auto;
+  }
+}

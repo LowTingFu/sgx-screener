@@ -17,6 +17,13 @@
         <div class="brand-title-row">
           <span class="brand-dot" aria-hidden="true"></span>
           <h1>SGX Price Action Screener</h1>
+          <div class="info-wrap">
+            <button type="button" id="info-btn" class="info-btn" aria-label="About this screener" aria-expanded="false" aria-controls="info-popover">i</button>
+            <div id="info-popover" class="info-popover hidden" role="dialog" aria-label="Data sources and refresh info">
+              <p>Sources: SGX Securities API (universe) · TradingView SGX Scanner (market cap &amp; sector) · Yahoo Finance (daily OHLCV &amp; ^STI).</p>
+              <p>Auto-refreshes weekdays 5:30 PM SGT via GitHub Actions. Click any ticker to open TradingView.</p>
+            </div>
+          </div>
         </div>
         <p id="meta-subtitle" class="meta-subtitle">Loading SGX dataset...</p>
       </div>
@@ -166,10 +173,6 @@
       <div id="empty-state" class="empty-state hidden"></div>
     </main>
 
-    <footer class="footer">
-      <span>Sources: SGX Securities API (universe) · TradingView SGX Scanner (market cap &amp; sector) · Yahoo Finance (daily OHLCV &amp; ^STI).</span>
-      <span>Auto-refreshes weekdays 5:30 PM SGT via GitHub Actions. Click any ticker to open TradingView.</span>
-    </footer>
   </div>
 
 
