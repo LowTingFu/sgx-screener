@@ -1002,34 +1002,6 @@
   }
 
 
-  function bindInfoPopover() {
-    var btn = $("info-btn");
-    var pop = $("info-popover");
-    if (!btn || !pop) return;
-
-    function setOpen(open) {
-      pop.classList.toggle("hidden", !open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-
-    btn.addEventListener("click", function (e) {
-      e.stopPropagation();
-      setOpen(pop.classList.contains("hidden"));
-    });
-    pop.addEventListener("click", function (e) {
-      e.stopPropagation();
-    });
-    document.addEventListener("click", function () {
-      if (!pop.classList.contains("hidden")) setOpen(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !pop.classList.contains("hidden")) {
-        setOpen(false);
-        btn.focus();
-      }
-    });
-  }
-
   function bindEvents() {
     document.querySelector(".preset-tabs").addEventListener("click", function (e) {
       var tab = e.target.closest(".preset-tab");
@@ -1139,7 +1111,6 @@
 
   function init() {
     bindEvents();
-    bindInfoPopover();
     fetch(DATA_URL + "?t=" + Date.now())
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
