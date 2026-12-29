@@ -11,6 +11,7 @@ from scripts.metrics import (
     compute_ibd_12m_score,
     compute_period_return,
     compute_rs_line_metrics,
+    compute_atr_multiple_from_sma50,
     compute_stock_price_metrics,
     percentile_rank_1_to_99,
 )
@@ -114,3 +115,98 @@ def test_compute_stock_price_metrics_and_universe_rs():
     assert by_code["WIN"]["rs_1m"] == 99
     assert by_code["LOS"]["rs_12m"] == 1
     assert "_raw_rs_12m" not in by_code["WIN"]
+
+
+def _wilder_atr_reference(highs, lows, closes, length=14):
+    trs = []
+    for i in range(len(closes)):
+        h, l, c = highs[i], lows[i], closes[i]
+        if i == 0:
+            trs.append(h - l)
+        else:
+            pc = closes[i - 1]
+            trs.append(max(h - l, abs(h - pc), abs(l - pc)))
+    atr = sum(trs[:length]) / length
+    for tr in trs[length:]:
+        atr = (atr * (length - 1) + tr) / length
+    return atr
+
+
+def test_atr_multiple_from_sma50_matches_formula():
+    n = 80
+    dates = _make_dates(n)
+    closes = np.linspace(10.0, 14.0, n)
+    highs = closes + 0.4
+    lows = closes - 0.3
+    got = compute_atr_multiple_from_sma50(
+        pd.Series(highs, index=dates),
+        pd.Series(lows, index=dates),
+        pd.Series(closes, index=dates),
+    )
+    sma50 = float(np.mean(closes[-50:]))
+    atr = _wilder_atr_reference(highs.tolist(), lows.tolist(), closes.tolist())
+    expected = (closes[-1] / sma50 - 1.0) / (atr / closes[-1])
+    assert got == pytest.approx(expected, rel=1e-9)
+
+
+def test_atr_multiple_null_when_short_history_or_zero_atr():
+    dates = _make_dates(49)
+    closes = pd.Series(np.linspace(5.0, 6.0, 49), index=dates)
+    assert compute_atr_multiple_from_sma50(closes + 0.1, closes - 0.1, closes) is None
+
+    dates = _make_dates(60)
+    flat = pd.Series(np.full(60, 8.0), index=dates)
+    assert compute_atr_multiple_from_sma50(flat, flat, flat) is None
+
+
+def test_atr_multiple_replaces_bad_high_low_with_close():
+    n = 70
+    dates = _make_dates(n)
+    closes = np.linspace(20.0, 24.0, n)
+    highs = closes + 0.5
+    lows = closes - 0.4
+    bad_h = highs.copy()
+    bad_l = lows.copy()
+    bad_h[10] = np.nan
+    bad_l[11] = 0.0
+    bad_h[12] = -1.0
+    bad_l[13] = np.inf
+
+    fixed_h = highs.copy()
+    fixed_l = lows.copy()
+    fixed_h[10] = closes[10]
+    fixed_l[11] = closes[11]
+    fixed_h[12] = closes[12]
+    fixed_l[13] = closes[13]
+
+    got = compute_atr_multiple_from_sma50(
+        pd.Series(bad_h, index=dates),
+        pd.Series(bad_l, index=dates),
+        pd.Series(closes, index=dates),
+    )
+    expected = compute_atr_multiple_from_sma50(
+        pd.Series(fixed_h, index=dates),
+        pd.Series(fixed_l, index=dates),
+        pd.Series(closes, index=dates),
+    )
+    assert got is not None and expected is not None
+    assert got == pytest.approx(expected, rel=1e-9)
+
+
+def test_stock_metrics_include_atr_multiple():
+    dates = _make_dates(80)
+    sti = pd.Series(np.full(80, 3800.0), index=dates)
+    closes = np.linspace(3.0, 4.0, 80)
+    df = pd.DataFrame(
+        {"Open": closes, "High": closes + 0.05, "Low": closes - 0.04, "Close": closes, "Volume": 10_000},
+        index=dates,
+    )
+    m = compute_stock_price_metrics(df, sti)
+    assert m is not None
+    assert m["atr_mult_50ma"] is not None
+    assert m["atr_mult_50ma"] > 0
+
+    short = df.iloc[-40:]
+    m_short = compute_stock_price_metrics(short, sti)
+    assert m_short is not None
+    assert m_short["atr_mult_50ma"] is None

@@ -154,6 +154,84 @@ def compute_rs_line_metrics(
     }
 
 
+
+ATR_LENGTH = 14
+SMA50_LENGTH = 50
+
+
+def _finite_positive(val: float) -> bool:
+    return math.isfinite(val) and val > 0
+
+
+def compute_atr_multiple_from_sma50(
+    highs: pd.Series,
+    lows: pd.Series,
+    closes: pd.Series,
+) -> float | None:
+    """
+    Jeff Sun / Deepvue ATR% multiple from the 50-day MA:
+        (close / SMA50 - 1) / (ATR14 / close)
+
+    SMA50 is the simple average of the last 50 daily closes.
+    ATR14 is Wilder's RMA of true range (TradingView ta.atr):
+        TR = max(H-L, |H-prevC|, |L-prevC|)
+        seed = SMA of the first 14 true ranges, then
+        ATR = (prevATR * 13 + TR) / 14
+
+    Returns None if fewer than 50 sessions, or ATR is missing, zero, or non-finite.
+    Invalid highs/lows (missing, non-finite, or <= 0) are replaced with that
+    session's close; a high below the close is raised to the close and a low
+    above the close is lowered to the close, matching the 52-week high/low handling.
+    """
+    if closes is None or len(closes) < SMA50_LENGTH:
+        return None
+
+    c = closes.astype(float).to_numpy()
+    h = highs.astype(float).to_numpy() if highs is not None else c.copy()
+    l = lows.astype(float).to_numpy() if lows is not None else c.copy()
+    n = len(c)
+    if len(h) != n or len(l) != n:
+        return None
+
+    tr = np.empty(n, dtype=float)
+    for i in range(n):
+        close_i = float(c[i])
+        if not _finite_positive(close_i):
+            return None
+        high_i = float(h[i])
+        low_i = float(l[i])
+        if not _finite_positive(high_i):
+            high_i = close_i
+        if not _finite_positive(low_i):
+            low_i = close_i
+        high_i = max(high_i, close_i)
+        low_i = min(low_i, close_i)
+        if i == 0:
+            tr[i] = high_i - low_i
+        else:
+            prev_c = float(c[i - 1])
+            tr[i] = max(high_i - low_i, abs(high_i - prev_c), abs(low_i - prev_c))
+
+    if n < ATR_LENGTH or not np.isfinite(tr).all():
+        return None
+
+    atr = float(np.mean(tr[:ATR_LENGTH]))
+    for i in range(ATR_LENGTH, n):
+        atr = (atr * (ATR_LENGTH - 1) + float(tr[i])) / ATR_LENGTH
+
+    sma50 = float(np.mean(c[-SMA50_LENGTH:]))
+    close = float(c[-1])
+    if not (math.isfinite(atr) and math.isfinite(sma50) and math.isfinite(close)):
+        return None
+    if atr <= 0 or sma50 <= 0 or close <= 0:
+        return None
+
+    value = (close / sma50 - 1.0) / (atr / close)
+    if not math.isfinite(value):
+        return None
+    return float(value)
+
+
 def compute_stock_price_metrics(
     df: pd.DataFrame,
     sti_closes: pd.Series,
@@ -221,6 +299,8 @@ def compute_stock_price_metrics(
     avg_val_20d_local = float((tail20_c * tail20_v).mean()) if len(tail20_v) > 0 else 0.0
     avg_val_20d_sgd = avg_val_20d_local * fx_to_sgd
 
+    atr_mult_50ma = compute_atr_multiple_from_sma50(highs, lows, closes)
+
     # 60-trading-day sparkline
     spark = [_round_price(float(v)) for v in closes.tail(SPARKLINE_DAYS).tolist()]
 
@@ -231,6 +311,7 @@ def compute_stock_price_metrics(
         "high_52w": _round_price(high_52w),
         "low_52w": _round_price(low_52w),
         "pct_from_52w_high": _round_opt(pct_from_52w_high, 2),
+        "atr_mult_50ma": _round_opt(atr_mult_50ma, 2),
         "new_52w_high": new_52w_high,
         **changes,
         "_raw_rs_12m": raw_rs_12m,

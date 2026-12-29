@@ -1013,3 +1013,9 @@ html, body {
     width: 100%;
   }
 }
+
+
+/* ATR multiple from 50MA */
+.atr-ok { background: rgba(52, 211, 153, 0.14); color: var(--green); font-weight: 600; }
+.atr-warn { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+.atr-hot { background: rgba(248, 113, 113, 0.16); color: var(--red); font-weight: 600; }

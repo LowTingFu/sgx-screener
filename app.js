@@ -84,6 +84,20 @@
     return "rs-low";
   }
 
+  function fmtAtrMult(val) {
+    if (val == null || !isFinite(val)) return "--";
+    var sign = val > 0 ? "+" : "";
+    return sign + Number(val).toFixed(1);
+  }
+
+  function atrMultClass(val) {
+    if (val == null || !isFinite(val)) return "flat";
+    if (val >= 0 && val <= 4) return "atr-ok";
+    if (val >= 7 && val < 10) return "atr-warn";
+    if (val >= 10) return "atr-hot";
+    return "";
+  }
+
   function pctHeatClass(val, strongThresh) {
     if (val == null || !isFinite(val) || val === 0) return "flat";
     var t = strongThresh || 5;
@@ -498,6 +512,7 @@
           '<td class="col-signals">' + renderSignals(s) + "</td>" +
           '<td class="col-num ' + pct52Class + '">' + fmtPct(s.pct_from_52w_high, false) +
             '<span class="sub-val">H: ' + fmtPrice(s.high_52w, s.currency) + "</span></td>" +
+          '<td class="col-num ' + atrMultClass(s.atr_mult_50ma) + '">' + fmtAtrMult(s.atr_mult_50ma) + "</td>" +
           '<td class="col-num ' + pctHeatClass(s.chg_1d, 3) + '">' + fmtPct(s.chg_1d, true) + "</td>" +
           '<td class="col-num ' + pctHeatClass(s.chg_1w, 5) + '">' + fmtPct(s.chg_1w, true) + "</td>" +
           '<td class="col-num ' + pctHeatClass(s.chg_2w, 8) + '">' + fmtPct(s.chg_2w, true) + "</td>" +
@@ -529,7 +544,7 @@
     var cols = [
       "code", "name", "asset_class", "subtype", "board", "currency", "sector",
       "close", "rs_12m", "rs_3m", "rs_1m", "rs_new_high", "rs_nh_before_price",
-      "high_52w", "pct_from_52w_high", "new_52w_high",
+      "high_52w", "pct_from_52w_high", "atr_mult_50ma", "new_52w_high",
       "chg_1d", "chg_1w", "chg_2w", "chg_1m", "chg_3m", "chg_6m", "chg_12m",
       "market_cap_sgd", "avg_val_20d_sgd"
     ];
@@ -833,6 +848,7 @@
       rs_3m: "3M RS",
       rs_1m: "1M RS",
       pct_from_52w_high: "% from 52W H",
+      atr_mult_50ma: "ATR x 50MA",
       chg_1d: "1D %",
       chg_1w: "1W %",
       chg_2w: "2W %",
@@ -1116,7 +1132,7 @@
       })
       .catch(function (err) {
         $("table-body").innerHTML =
-          '<tr><td colspan="16" class="loading-cell neg">Failed to load SGX data: ' +
+          '<tr><td colspan="17" class="loading-cell neg">Failed to load SGX data: ' +
           escapeHtml(err.message) + "</td></tr>";
       });
   }
