@@ -29,8 +29,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run SGX data pipeline
         run: python scripts/update_data.py
-      - id: commit
       - name: Commit updated data if changed
+        id: commit
         run: |
           if [ -n "$(git status --porcelain data/sgx_screener.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"

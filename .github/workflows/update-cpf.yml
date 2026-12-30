@@ -29,8 +29,8 @@ jobs:
         run: pip install -r requirements.txt
       - name: Refresh CPF Investment Scheme list and flag screener rows
         run: python scripts/update_cpf.py
-      - id: commit
       - name: Commit updated CPF list if changed
+        id: commit
         run: |
           if [ -n "$(git status --porcelain data/cpf_stocks.json data/sgx_screener.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
