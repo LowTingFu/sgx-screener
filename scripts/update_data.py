@@ -263,6 +263,8 @@ def build_dataset() -> dict[str, Any]:
     print("[3/4] Downloading 18mo daily OHLCV from Yahoo Finance...")
     yf_symbols = ["^STI"] + [f"{u['code']}.SI" for u in universe]
     history = download_yfinance_history(yf_symbols, period="18mo", chunk_size=120)
+    # Longer history for the chart card only (metrics keep using the 18mo download above).
+    chart_source = download_yfinance_history(yf_symbols[1:], period=CHART_HISTORY_PERIOD, chunk_size=120)
     sti_df = history.get("^STI")
     if sti_df is None or sti_df.empty:
         raise RuntimeError("Failed to download ^STI benchmark history from Yahoo Finance")
@@ -275,6 +277,7 @@ def build_dataset() -> dict[str, Any]:
 
     print("[4/4] Computing RS ratings and price-action metrics...")
     rows: list[dict[str, Any]] = []
+    chart_history: dict[str, dict[str, Any]] = {}
     for u in universe:
         code = u["code"]
         sym = f"{code}.SI"
@@ -299,6 +302,10 @@ def build_dataset() -> dict[str, Any]:
         industry = (tv.get("industry") or "").strip() or None
         desc = (tv.get("description") or "").strip()
         display_name = desc if desc else u["name"]
+
+        chart = compact_chart_history(chart_source.get(sym, df))
+        if chart is not None:
+            chart_history[code] = chart
 
         rows.append(
             {
@@ -363,7 +370,84 @@ def build_dataset() -> dict[str, Any]:
         "elapsed_sec": round(time.time() - t0, 2),
     }
 
-    return {"meta": meta, "stocks": rows}
+    dataset = {"meta": meta, "stocks": rows}
+    dataset["_chart_history"] = chart_history
+    return dataset
+
+
+CHART_HISTORY_PERIOD = "3y"
+CHART_HISTORY_SESSIONS = 460  # ~1 year shown plus ~200 sessions so the 200 SMA is defined across it
+CHART_HISTORY_DIR = ROOT / "history"
+
+
+def _round_chart_price(val: Any) -> float | None:
+    try:
+        f = float(val)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f) or f <= 0:
+        return None
+    return round(f, 4)
+
+
+def compact_chart_history(df: pd.DataFrame) -> dict[str, Any] | None:
+    """Compact daily OHLCV (same cleaning as the metrics) for the chart card."""
+    if df is None or df.empty or "Close" not in df.columns:
+        return None
+    clean = df[df["Close"].notna() & (df["Close"] > 0)].sort_index().tail(CHART_HISTORY_SESSIONS)
+    if clean.empty:
+        return None
+    closes = clean["Close"].astype(float)
+    opens = clean["Open"].astype(float) if "Open" in clean.columns else closes
+    highs = clean["High"].astype(float) if "High" in clean.columns else closes
+    lows = clean["Low"].astype(float) if "Low" in clean.columns else closes
+    vols = clean["Volume"].fillna(0.0).astype(float) if "Volume" in clean.columns else closes * 0
+
+    out: dict[str, list[Any]] = {"d": [], "o": [], "h": [], "l": [], "c": [], "v": []}
+    for i, idx in enumerate(clean.index):
+        c = _round_chart_price(closes.iloc[i])
+        if c is None:
+            continue
+        o = _round_chart_price(opens.iloc[i]) or c
+        h = _round_chart_price(highs.iloc[i]) or c
+        lo = _round_chart_price(lows.iloc[i]) or c
+        h = max(h, o, c)
+        lo = min(lo, o, c)
+        v = vols.iloc[i]
+        out["d"].append(idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10])
+        out["o"].append(o)
+        out["h"].append(h)
+        out["l"].append(lo)
+        out["c"].append(c)
+        out["v"].append(int(round(v)) if math.isfinite(v) and v > 0 else 0)
+    return out if out["d"] else None
+
+
+def write_chart_history(dataset: dict[str, Any], out_dir: Path = CHART_HISTORY_DIR) -> None:
+    """Write history/<CODE>.json per ticker (loaded on demand by the chart card) and remove stale files."""
+    chart_history: dict[str, dict[str, Any]] = dataset.pop("_chart_history", {})
+    if not chart_history:
+        print("[warn] no chart history built; leaving history/ unchanged", file=sys.stderr)
+        return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    as_of = dataset["meta"].get("as_of_date")
+    keep = set()
+    total = 0
+    for code, series in chart_history.items():
+        safe = "".join(ch for ch in code if ch.isalnum() or ch in "-_")
+        if not safe:
+            continue
+        path = out_dir / f"{safe}.json"
+        payload = {"code": code, "as_of": as_of, **series}
+        path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+        keep.add(path.name)
+        total += path.stat().st_size
+    removed = 0
+    for old in out_dir.glob("*.json"):
+        if old.name not in keep:
+            old.unlink()
+            removed += 1
+    print(f"Wrote {len(keep)} chart history files to {out_dir} ({total / 1024.0:.0f} KB, removed {removed} stale)")
 
 
 def apply_saved_cpf_flags(dataset: dict[str, Any]) -> None:
@@ -386,6 +470,7 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     dataset = build_dataset()
     apply_saved_cpf_flags(dataset)
+    write_chart_history(dataset)
     out_path.write_text(
         json.dumps(dataset, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",

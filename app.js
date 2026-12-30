@@ -21,6 +21,7 @@
     sector: "all",
     search: "",
     cpfOnly: false,
+    watchlistOnly: false,
     sortKey: "rs_12m",
     sortDir: "desc",
     filtered: [],
@@ -290,6 +291,7 @@
   }
 
   function selectPreset(preset) {
+    state.watchlistOnly = false;
     state.activeSavedId = null;
     pendingDeleteId = null;
     state.preset = preset;
@@ -378,6 +380,9 @@
     if (state.cpfOnly) {
       chips.push({ label: "CPF only", clearKey: "cpfOnly" });
     }
+    if (state.watchlistOnly) {
+      chips.push({ label: "★ Watchlist", preset: true });
+    }
 
     var box = $("active-filters");
     if (!chips.length) {
@@ -458,6 +463,15 @@
     if (out.length === 0) {
       tbody.innerHTML = "";
       empty.classList.remove("hidden");
+      syncChartWithRows();
+      if (state.watchlistOnly && watchlistCount() === 0) {
+        empty.innerHTML =
+          '<p class="empty-title">Your watchlist is empty</p>' +
+          "<p>Click the ☆ star beside any ticker to add it to your watchlist. Stars are saved in this browser.</p>" +
+          '<div class="empty-actions"><button type="button" class="btn btn-secondary" id="empty-all-btn">Show All SGX</button></div>';
+        $("empty-all-btn").addEventListener("click", function () { selectPreset("all"); });
+        return;
+      }
       var extraBtns = "";
       if (state.minMcapM > 0) {
         extraBtns += '<button type="button" class="btn btn-secondary" id="relax-mcap-btn">Set Market Cap to All</button>';
@@ -467,7 +481,9 @@
       }
       extraBtns += '<button type="button" class="btn btn-ghost" id="empty-reset-btn">Reset Filters</button>';
       empty.innerHTML =
-        "<p>No SGX tickers match the current preset and filters.</p>" +
+        "<p>" + (state.watchlistOnly
+          ? "None of your watchlist stocks match the current preset and filters."
+          : "No SGX tickers match the current preset and filters.") + "</p>" +
         '<div class="empty-actions">' + extraBtns + "</div>";
 
       var relaxBtn = $("relax-mcap-btn");
@@ -510,8 +526,9 @@
       var pct52Class = s.pct_from_52w_high != null && s.pct_from_52w_high >= -5 ? "pos" : (s.pct_from_52w_high != null && s.pct_from_52w_high <= -25 ? "neg" : "flat");
 
       html.push(
-        "<tr>" +
-          '<td class="col-ticker sticky-col"><div class="ticker-wrap">' +
+        '<tr class="stock-row" data-code="' + escapeHtml(s.code) + '">' +
+          '<td class="col-star sticky-col">' + starButtonHtml(s.code) + "</td>" +
+          '<td class="col-ticker sticky-col-2"><div class="ticker-wrap">' +
             '<a class="ticker-link" href="' + tvUrl + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(s.code) + "</a>" +
             badges +
           "</div></td>" +
@@ -539,9 +556,11 @@
       );
     }
     tbody.innerHTML = html.join("");
+    syncChartWithRows();
   }
 
   function resetAll() {
+    state.watchlistOnly = false;
     state.assetType = "all";
     state.minMcapM = DEFAULT_MCAP_M;
     state.minRs12m = null;
@@ -613,6 +632,7 @@
     if (cfg.board !== "all" && s.board !== cfg.board) return false;
     if (cfg.sector !== "all" && s.sector !== cfg.sector) return false;
     if (cfg.cpfOnly && !s.cpf) return false;
+    if (cfg.watchlistOnly && !watchlist[s.code]) return false;
     if (q) {
       var hay = (s.code + " " + s.name + " " + (s.sgx_name || "") + " " + (s.sector || "")).toLowerCase();
       if (hay.indexOf(q) === -1) return false;
@@ -757,9 +777,15 @@
   function updateTabActiveStates() {
     document.querySelectorAll(".preset-tab").forEach(function (t) {
       var savedId = t.getAttribute("data-saved-id");
-      var active = savedId
-        ? savedId === state.activeSavedId
-        : !state.activeSavedId && t.getAttribute("data-preset") === state.preset;
+      var presetName = t.getAttribute("data-preset");
+      var active;
+      if (presetName === "watchlist") {
+        active = !!state.watchlistOnly;
+      } else if (savedId) {
+        active = !state.watchlistOnly && savedId === state.activeSavedId;
+      } else {
+        active = !state.watchlistOnly && !state.activeSavedId && presetName === state.preset;
+      }
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", active ? "true" : "false");
     });
@@ -874,6 +900,7 @@
   }
 
   function applySavedScreen(screen) {
+    state.watchlistOnly = false;
     pendingDeleteId = null;
     state.activeSavedId = screen.id;
     for (var i = 0; i < SCREEN_FIELDS.length; i++) {
@@ -1049,10 +1076,15 @@
 
 
   function bindEvents() {
+    bindChartAndWatchlist();
     document.querySelector(".preset-tabs").addEventListener("click", function (e) {
       var tab = e.target.closest(".preset-tab");
       if (!tab) return;
       var savedId = tab.getAttribute("data-saved-id");
+      if (tab.getAttribute("data-preset") === "watchlist") {
+        showWatchlist();
+        return;
+      }
       if (savedId) {
         var screen = findSaved(savedId);
         if (screen) applySavedScreen(screen);
@@ -1173,6 +1205,8 @@
         state.meta = data.meta;
         state.stocks = data.stocks || [];
         renderHeader();
+        loadWatchlist();
+        updateWatchlistCount();
         loadSavedScreens();
         renderSavedTabs();
         var startup = defaultScreenId ? findSaved(defaultScreenId) : null;
@@ -1186,9 +1220,564 @@
       })
       .catch(function (err) {
         $("table-body").innerHTML =
-          '<tr><td colspan="17" class="loading-cell neg">Failed to load SGX data: ' +
+          '<tr><td colspan="18" class="loading-cell neg">Failed to load SGX data: ' +
           escapeHtml(err.message) + "</td></tr>";
+        showChartMessage("Chart unavailable: SGX data failed to load.");
       });
+  }
+
+
+  // ---------------------------------------------------------------------------
+  // Watchlist (one list, saved in this browser only)
+  // ---------------------------------------------------------------------------
+  var watchlist = {}; // code -> true
+
+  function storagePrefix() {
+    return IS_PREVIEW ? "preview_" : "";
+  }
+
+  function watchlistKey() {
+    return storagePrefix() + "sgx_screener_watchlist_v1";
+  }
+
+  function splitKey() {
+    return storagePrefix() + "sgx_screener_chart_split_v1";
+  }
+
+  // First preview visit: start from a copy of the live watchlist (same idea as saved screens).
+  function seedPreviewWatchlist() {
+    if (!IS_PREVIEW) return;
+    var marker = "preview_sgx_screener_watchlist_seeded_v1";
+    if (storageGet(marker) !== null || storageGet(watchlistKey()) !== null) return;
+    var live = storageGet("sgx_screener_watchlist_v1");
+    if (live !== null) storageSet(watchlistKey(), live);
+    storageSet(marker, "1");
+  }
+
+  function loadWatchlist() {
+    watchlist = {};
+    seedPreviewWatchlist();
+    try {
+      var parsed = JSON.parse(storageGet(watchlistKey()) || "[]");
+      if (Array.isArray(parsed)) {
+        for (var i = 0; i < parsed.length; i++) {
+          if (typeof parsed[i] === "string" && parsed[i]) watchlist[parsed[i]] = true;
+        }
+      }
+    } catch (e) {
+      watchlist = {};
+    }
+  }
+
+  function persistWatchlist() {
+    storageSet(watchlistKey(), JSON.stringify(Object.keys(watchlist).sort()));
+  }
+
+  function watchlistCount() {
+    var n = 0;
+    for (var i = 0; i < state.stocks.length; i++) {
+      if (watchlist[state.stocks[i].code]) n++;
+    }
+    return n;
+  }
+
+  function updateWatchlistCount() {
+    var el = $("tab-count-watchlist");
+    if (el) el.textContent = String(state.stocks.length ? watchlistCount() : Object.keys(watchlist).length);
+  }
+
+  function starButtonHtml(code) {
+    var on = !!watchlist[code];
+    var label = (on ? "Remove " : "Add ") + code + (on ? " from" : " to") + " watchlist";
+    return (
+      '<button type="button" class="star-btn' + (on ? " on" : "") + '" data-star="' + escapeHtml(code) +
+      '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + escapeHtml(label) + '" title="' + escapeHtml(label) + '">' +
+      (on ? "★" : "☆") + "</button>"
+    );
+  }
+
+  function toggleWatchlist(code) {
+    if (watchlist[code]) delete watchlist[code];
+    else watchlist[code] = true;
+    persistWatchlist();
+    updateWatchlistCount();
+    if (state.watchlistOnly) {
+      applyAndRender();
+      return;
+    }
+    var btn = document.querySelector('.star-btn[data-star="' + cssEscape(code) + '"]');
+    if (btn) {
+      var tmp = document.createElement("tbody");
+      tmp.innerHTML = "<tr><td>" + starButtonHtml(code) + "</td></tr>";
+      btn.replaceWith(tmp.querySelector(".star-btn"));
+    }
+    var badge = $("chart-watch-btn");
+    if (badge && chartState.code === code) syncChartWatchButton();
+  }
+
+  function cssEscape(s) {
+    return window.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, "\\$&");
+  }
+
+  function showWatchlist() {
+    state.watchlistOnly = true;
+    state.activeSavedId = null;
+    pendingDeleteId = null;
+    updateTabActiveStates();
+    renderSubcontrols();
+    applyAndRender();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Split between the stocks card and the chart card
+  // ---------------------------------------------------------------------------
+  var DEFAULT_SPLIT = 60; // % of the row given to the stocks card
+  var MIN_TABLE_PX = 440;
+  var MIN_CHART_PX = 320;
+
+  function isSideBySide() {
+    return window.matchMedia("(min-width: 769px) and (min-height: 500px)").matches;
+  }
+
+  function clampSplit(pct) {
+    var row = $("cards-row");
+    var width = row ? row.getBoundingClientRect().width : 0;
+    if (!width) return pct;
+    var divider = 10;
+    var minPct = (MIN_TABLE_PX / width) * 100;
+    var maxPct = 100 - ((MIN_CHART_PX + divider) / width) * 100;
+    if (minPct > maxPct) return Math.max(30, Math.min(70, pct));
+    return Math.max(minPct, Math.min(maxPct, pct));
+  }
+
+  function applySplit(pct) {
+    $("cards-row").style.setProperty("--split", pct.toFixed(2) + "%");
+  }
+
+  var currentSplit = DEFAULT_SPLIT;
+
+  function loadSplit() {
+    var raw = parseFloat(storageGet(splitKey()));
+    currentSplit = isFinite(raw) && raw > 5 && raw < 95 ? raw : DEFAULT_SPLIT;
+    applySplit(clampSplit(currentSplit));
+  }
+
+  function saveSplit() {
+    storageSet(splitKey(), String(Math.round(currentSplit * 100) / 100));
+  }
+
+  function bindSplit() {
+    var divider = $("split-divider");
+    var dragging = false;
+
+    function setFromClientX(clientX) {
+      var rect = $("cards-row").getBoundingClientRect();
+      if (!rect.width) return;
+      var pct = ((clientX - rect.left) / rect.width) * 100;
+      currentSplit = clampSplit(pct);
+      applySplit(currentSplit);
+    }
+
+    divider.addEventListener("pointerdown", function (e) {
+      if (!isSideBySide() || e.button !== 0) return;
+      dragging = true;
+      divider.setPointerCapture(e.pointerId);
+      document.body.classList.add("is-splitting");
+      e.preventDefault();
+    });
+    divider.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      setFromClientX(e.clientX);
+    });
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      document.body.classList.remove("is-splitting");
+      try { divider.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      saveSplit();
+    }
+    divider.addEventListener("pointerup", endDrag);
+    divider.addEventListener("pointercancel", endDrag);
+    divider.addEventListener("dblclick", function () {
+      currentSplit = DEFAULT_SPLIT;
+      applySplit(clampSplit(currentSplit));
+      storageRemove(splitKey());
+    });
+    divider.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      currentSplit = clampSplit(currentSplit + (e.key === "ArrowLeft" ? -2 : 2));
+      applySplit(currentSplit);
+      saveSplit();
+    });
+    window.addEventListener("resize", function () {
+      applySplit(clampSplit(currentSplit));
+      resizeChart();
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Chart card (Lightweight Charts, drawn from history/<CODE>.json)
+  // ---------------------------------------------------------------------------
+  var chartState = {
+    chart: null,
+    candles: null,
+    volume: null,
+    lines: {},
+    code: null,
+    stock: null,
+    data: null,
+    requestId: 0,
+    cache: {}
+  };
+
+  var CHART_COLORS = {
+    bg: "#111822",
+    text: "#8b9bb0",
+    grid: "rgba(30, 42, 58, 0.75)",
+    border: "#1e2a3a",
+    up: "#34d399",
+    down: "#f87171",
+    ema10: "#38bdf8",
+    ema21: "#fbbf24",
+    sma50: "#a78bfa",
+    sma200: "#f472b6"
+  };
+
+  function sma(values, n) {
+    var out = new Array(values.length).fill(null);
+    var sum = 0;
+    for (var i = 0; i < values.length; i++) {
+      sum += values[i];
+      if (i >= n) sum -= values[i - n];
+      if (i >= n - 1) out[i] = sum / n;
+    }
+    return out;
+  }
+
+  function ema(values, n) {
+    var out = new Array(values.length).fill(null);
+    if (values.length < n) return out;
+    var k = 2 / (n + 1);
+    var sum = 0;
+    for (var i = 0; i < n; i++) sum += values[i];
+    var prev = sum / n;
+    out[n - 1] = prev;
+    for (var j = n; j < values.length; j++) {
+      prev = values[j] * k + prev * (1 - k);
+      out[j] = prev;
+    }
+    return out;
+  }
+
+  function lineData(dates, vals) {
+    var out = [];
+    for (var i = 0; i < dates.length; i++) {
+      if (vals[i] != null && isFinite(vals[i])) out.push({ time: dates[i], value: vals[i] });
+    }
+    return out;
+  }
+
+  function fmtVol(v) {
+    if (v == null || !isFinite(v)) return "--";
+    if (v >= 1e9) return (v / 1e9).toFixed(2) + "B";
+    if (v >= 1e6) return (v / 1e6).toFixed(2) + "M";
+    if (v >= 1e3) return (v / 1e3).toFixed(1) + "K";
+    return String(Math.round(v));
+  }
+
+  function fmtChartPrice(v) {
+    if (v == null || !isFinite(v)) return "--";
+    return Number(v).toFixed(v >= 10 ? 2 : v >= 1 ? 3 : 3);
+  }
+
+  function ensureChart() {
+    if (chartState.chart || !window.LightweightCharts) return !!chartState.chart;
+    var LWC = window.LightweightCharts;
+    var host = $("chart-host");
+    var chart = LWC.createChart(host, {
+      autoSize: true,
+      layout: {
+        background: { type: "solid", color: CHART_COLORS.bg },
+        textColor: CHART_COLORS.text,
+        fontFamily: "Inter, -apple-system, sans-serif",
+        fontSize: 11,
+        attributionLogo: true
+      },
+      grid: {
+        vertLines: { color: CHART_COLORS.grid },
+        horzLines: { color: CHART_COLORS.grid }
+      },
+      rightPriceScale: { borderColor: CHART_COLORS.border, scaleMargins: { top: 0.08, bottom: 0.24 } },
+      timeScale: { borderColor: CHART_COLORS.border, rightOffset: 3, barSpacing: 6 },
+      crosshair: { mode: 0 },
+      localization: { locale: "en-SG" }
+    });
+    chartState.chart = chart;
+    chartState.candles = chart.addSeries(LWC.CandlestickSeries, {
+      upColor: CHART_COLORS.up,
+      downColor: CHART_COLORS.down,
+      borderUpColor: CHART_COLORS.up,
+      borderDownColor: CHART_COLORS.down,
+      wickUpColor: CHART_COLORS.up,
+      wickDownColor: CHART_COLORS.down,
+      priceLineVisible: true
+    });
+    chartState.volume = chart.addSeries(LWC.HistogramSeries, {
+      priceFormat: { type: "volume" },
+      priceScaleId: "volume",
+      lastValueVisible: false,
+      priceLineVisible: false
+    });
+    chart.priceScale("volume").applyOptions({ scaleMargins: { top: 0.8, bottom: 0 } });
+
+    var defs = [
+      ["ema10", CHART_COLORS.ema10],
+      ["ema21", CHART_COLORS.ema21],
+      ["sma50", CHART_COLORS.sma50],
+      ["sma200", CHART_COLORS.sma200]
+    ];
+    for (var i = 0; i < defs.length; i++) {
+      chartState.lines[defs[i][0]] = chart.addSeries(LWC.LineSeries, {
+        color: defs[i][1],
+        lineWidth: defs[i][0] === "sma200" ? 2 : 1,
+        priceLineVisible: false,
+        lastValueVisible: false,
+        crosshairMarkerVisible: false
+      });
+    }
+
+    chart.subscribeCrosshairMove(function (param) {
+      updateLegend(param && param.time ? param : null);
+    });
+    return true;
+  }
+
+  function setLegend(key, text) {
+    var el = document.querySelector('[data-legend="' + key + '"]');
+    if (el) el.textContent = text;
+  }
+
+  function updateLegend(param) {
+    var d = chartState.data;
+    if (!d) {
+      ["ema10", "ema21", "sma50", "sma200", "vol"].forEach(function (k) { setLegend(k, "--"); });
+      return;
+    }
+    var idx = d.d.length - 1;
+    if (param && param.seriesData) {
+      var t = param.time;
+      var found = d.d.indexOf(typeof t === "string" ? t : "");
+      if (found !== -1) idx = found;
+    }
+    setLegend("ema10", fmtChartPrice(d.ema10[idx]));
+    setLegend("ema21", fmtChartPrice(d.ema21[idx]));
+    setLegend("sma50", fmtChartPrice(d.sma50[idx]));
+    setLegend("sma200", fmtChartPrice(d.sma200[idx]));
+    setLegend("vol", fmtVol(d.v[idx]));
+  }
+
+  function showChartMessage(text) {
+    var msg = $("chart-message");
+    msg.textContent = text || "";
+    msg.classList.toggle("hidden", !text);
+  }
+
+  function renderChartHeader(stock) {
+    var codeEl = $("chart-code");
+    if (!stock) {
+      codeEl.textContent = "--";
+      codeEl.removeAttribute("href");
+      $("chart-name").textContent = "";
+      $("chart-badges").innerHTML = "";
+      $("chart-price").textContent = "--";
+      $("chart-chg").textContent = "";
+      return;
+    }
+    codeEl.textContent = stock.code;
+    codeEl.href = "https://www.tradingview.com/chart/?symbol=SGX:" + encodeURIComponent(stock.code);
+    $("chart-name").textContent = stock.name || "";
+    var badges = "";
+    if (stock.subtype === "reit") badges += '<span class="tag tag-reit">REIT</span>';
+    else if (stock.subtype === "businesstrust") badges += '<span class="tag tag-trust">TRUST</span>';
+    if (stock.cpf) badges += '<span class="tag tag-cpf">CPF</span>';
+    $("chart-badges").innerHTML = badges;
+    $("chart-price").textContent = fmtPrice(stock.close, stock.currency);
+    var chg = stock.chg_1d;
+    var chgEl = $("chart-chg");
+    chgEl.textContent = chg == null ? "" : fmtPct(chg, true) + " 1D";
+    chgEl.className = "chart-chg " + (chg > 0 ? "pos" : chg < 0 ? "neg" : "flat");
+  }
+
+  function oneYearStartIndex(dates) {
+    if (!dates.length) return 0;
+    var last = new Date(dates[dates.length - 1] + "T00:00:00Z");
+    var cutoff = new Date(last.getTime());
+    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+    var cut = cutoff.toISOString().slice(0, 10);
+    for (var i = 0; i < dates.length; i++) {
+      if (dates[i] > cut) return i;
+    }
+    return 0;
+  }
+
+  function drawChart(payload) {
+    if (!ensureChart()) {
+      showChartMessage("Chart library failed to load.");
+      return;
+    }
+    var dates = payload.d || [];
+    if (!dates.length) {
+      showChartMessage("No price history available for " + payload.code + ".");
+      return;
+    }
+    var candles = [];
+    var vols = [];
+    for (var i = 0; i < dates.length; i++) {
+      candles.push({ time: dates[i], open: payload.o[i], high: payload.h[i], low: payload.l[i], close: payload.c[i] });
+      var up = payload.c[i] >= payload.o[i];
+      vols.push({ time: dates[i], value: payload.v[i] || 0, color: up ? "rgba(52, 211, 153, 0.45)" : "rgba(248, 113, 113, 0.45)" });
+    }
+    var closes = payload.c;
+    var data = {
+      d: dates,
+      v: payload.v,
+      ema10: ema(closes, 10),
+      ema21: ema(closes, 21),
+      sma50: sma(closes, 50),
+      sma200: sma(closes, 200)
+    };
+    chartState.data = data;
+    chartState.candles.setData(candles);
+    chartState.volume.setData(vols);
+    chartState.lines.ema10.setData(lineData(dates, data.ema10));
+    chartState.lines.ema21.setData(lineData(dates, data.ema21));
+    chartState.lines.sma50.setData(lineData(dates, data.sma50));
+    chartState.lines.sma200.setData(lineData(dates, data.sma200));
+
+    var from = oneYearStartIndex(dates);
+    chartState.chart.timeScale().setVisibleLogicalRange({ from: from - 0.5, to: dates.length - 1 + 3 });
+    showChartMessage("");
+    updateLegend(null);
+  }
+
+  function clearChartSeries() {
+    chartState.data = null;
+    if (!chartState.chart) return;
+    chartState.candles.setData([]);
+    chartState.volume.setData([]);
+    ["ema10", "ema21", "sma50", "sma200"].forEach(function (k) { chartState.lines[k].setData([]); });
+    updateLegend(null);
+  }
+
+  function loadChart(stock) {
+    if (!stock) {
+      chartState.code = null;
+      chartState.stock = null;
+      chartState.requestId++;
+      renderChartHeader(null);
+      clearChartSeries();
+      showChartMessage(state.watchlistOnly && !watchlistCount()
+        ? "Your watchlist is empty."
+        : "No stock to chart.");
+      return;
+    }
+    if (chartState.code === stock.code && chartState.data) {
+      chartState.stock = stock;
+      renderChartHeader(stock);
+      return;
+    }
+    chartState.code = stock.code;
+    chartState.stock = stock;
+    renderChartHeader(stock);
+    var reqId = ++chartState.requestId;
+    var code = stock.code;
+
+    function use(payload) {
+      if (reqId !== chartState.requestId) return;
+      drawChart(payload);
+    }
+
+    if (chartState.cache[code]) {
+      use(chartState.cache[code]);
+      return;
+    }
+    showChartMessage("Loading " + code + " chart...");
+    var safe = code.replace(/[^A-Za-z0-9\-_]/g, "");
+    fetch("history/" + encodeURIComponent(safe) + ".json")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (payload) {
+        chartState.cache[code] = payload;
+        use(payload);
+      })
+      .catch(function (err) {
+        if (reqId !== chartState.requestId) return;
+        clearChartSeries();
+        showChartMessage("Could not load price history for " + code + " (" + err.message + ").");
+      });
+  }
+
+  function resizeChart() {
+    // autoSize handles it; kept for resize hook
+  }
+
+  function markSelectedRow() {
+    document.querySelectorAll("#table-body tr[data-code]").forEach(function (tr) {
+      var sel = tr.getAttribute("data-code") === chartState.code;
+      tr.classList.toggle("selected", sel);
+      tr.setAttribute("aria-selected", sel ? "true" : "false");
+    });
+  }
+
+  // After each table render: keep the selected stock if it is still shown, otherwise chart the first row.
+  function syncChartWithRows() {
+    var rows = state.filtered;
+    if (!rows.length) {
+      loadChart(null);
+      markSelectedRow();
+      return;
+    }
+    var keep = null;
+    if (chartState.code) {
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].code === chartState.code) { keep = rows[i]; break; }
+      }
+    }
+    loadChart(keep || rows[0]);
+    markSelectedRow();
+  }
+
+  function syncChartWatchButton() {}
+
+  function bindChartAndWatchlist() {
+    $("table-body").addEventListener("click", function (e) {
+      var star = e.target.closest(".star-btn");
+      if (star) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleWatchlist(star.getAttribute("data-star"));
+        return;
+      }
+      var tr = e.target.closest("tr[data-code]");
+      if (!tr) return;
+      var link = e.target.closest("a");
+      if (link && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
+      if (link) e.preventDefault();
+      var code = tr.getAttribute("data-code");
+      for (var i = 0; i < state.filtered.length; i++) {
+        if (state.filtered[i].code === code) {
+          loadChart(state.filtered[i]);
+          markSelectedRow();
+          break;
+        }
+      }
+    });
+
+    loadSplit();
+    bindSplit();
   }
 
   document.addEventListener("DOMContentLoaded", init);
