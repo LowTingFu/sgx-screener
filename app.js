@@ -889,7 +889,7 @@
         (modified ? '<span class="saved-modified-note">Modified</span>' : "") +
         '<span class="saved-manage-actions">' +
           '<button type="button" class="btn btn-ghost btn-sm' + (isDefault ? " is-default" : "") + '" data-saved-action="toggle-default">' +
-            (isDefault ? '<svg class="pin-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M16 3a1 1 0 0 1 .7 1.7L15 6.4v4.2l2.7 2.7a1 1 0 0 1-.7 1.7h-4v6l-1 1-1-1v-6H7a1 1 0 0 1-.7-1.7L9 10.6V6.4L7.3 4.7A1 1 0 0 1 8 3h8z"/></svg> Default' : "Set as default") +
+            (isDefault ? "Default" : "Set as default") +
           "</button> " +
           '<button type="button" class="btn btn-ghost btn-sm' + (modified ? " needs-update" : "") + '" data-saved-action="update">Update</button> ' +
           '<button type="button" class="btn btn-ghost btn-sm" data-saved-action="rename">Rename</button> ' +
