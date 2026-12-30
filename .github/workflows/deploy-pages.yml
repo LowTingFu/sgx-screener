@@ -1,0 +1,65 @@
+name: Deploy Pages (live + preview)
+
+# Publishes main at https://lowtingfu.github.io/sgx-screener/
+# and the preview branch at https://lowtingfu.github.io/sgx-screener/preview/
+# The preview always gets main's data/ so it shows the same fresh data as live.
+#
+# Pushes made by the daily/weekly data workflows use GITHUB_TOKEN, which does not
+# trigger "push" workflows, so those workflows call this one with workflow_dispatch.
+
+on:
+  push:
+    branches: [main, preview]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out main (live site root)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+
+      - name: Check out preview
+        uses: actions/checkout@v4
+        with:
+          ref: preview
+          path: preview
+
+      - name: Assemble site
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          rsync -a --exclude .git main/ _site/
+          mkdir -p _site/preview
+          rsync -a --exclude .git --exclude data preview/ _site/preview/
+          rm -rf _site/preview/data
+          cp -a main/data _site/preview/data
+          touch _site/.nojekyll
+          echo "Live root from main:    $(git -C main rev-parse --short HEAD)"
+          echo "Preview from preview:  $(git -C preview rev-parse --short HEAD)"
+          ls -la _site _site/preview _site/preview/data
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

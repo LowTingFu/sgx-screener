@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # to redeploy Pages after committing data (GITHUB_TOKEN pushes do not trigger the deploy workflow)
 
 concurrency:
   group: sgx-data-refresh
@@ -28,9 +29,11 @@ jobs:
         run: pip install -r requirements.txt
       - name: Refresh CPF Investment Scheme list and flag screener rows
         run: python scripts/update_cpf.py
+      - id: commit
       - name: Commit updated CPF list if changed
         run: |
           if [ -n "$(git status --porcelain data/cpf_stocks.json data/sgx_screener.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
             git config user.name "sgx-screener-bot"
             git config user.email "sgx-screener-bot@users.noreply.github.com"
             git add data/cpf_stocks.json data/sgx_screener.json
@@ -40,3 +43,8 @@ jobs:
           else
             echo "No CPF list changes."
           fi
+      - name: Redeploy live and preview with the fresh data
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-pages.yml --ref main

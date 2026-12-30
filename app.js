@@ -27,8 +27,13 @@
     activeSavedId: null
   };
 
-  var SAVED_KEY = "sgx_screener_saved_screens_v1";
-  var DEFAULT_KEY = "sgx_screener_default_screen_v1";
+  // The preview copy is served under /preview/ on the same origin as the live site, so it
+  // shares localStorage. It keeps its own saved screens under preview_-prefixed keys.
+  var IS_PREVIEW = /(^|\/)preview(\/|$)/.test(window.location.pathname);
+  var LIVE_SAVED_KEY = "sgx_screener_saved_screens_v1";
+  var LIVE_DEFAULT_KEY = "sgx_screener_default_screen_v1";
+  var SAVED_KEY = (IS_PREVIEW ? "preview_" : "") + LIVE_SAVED_KEY;
+  var DEFAULT_KEY = (IS_PREVIEW ? "preview_" : "") + LIVE_DEFAULT_KEY;
   var savedScreens = [];
   var defaultScreenId = null;
   var modalMode = "save"; // save | rename
@@ -693,9 +698,37 @@
     return screen;
   }
 
+  // First preview visit: start from a copy of the live saved screens and default screen.
+  // The marker records that the copy happened, so later live changes never overwrite
+  // preview experiments, and deleting every preview screen does not re-copy them.
+  function seedPreviewStorage() {
+    if (!IS_PREVIEW) return;
+    var marker = "preview_sgx_screener_seeded_v1";
+    if (storageGet(marker) !== null || storageGet(SAVED_KEY) !== null) return;
+    var liveSaved = storageGet(LIVE_SAVED_KEY);
+    var liveDefault = storageGet(LIVE_DEFAULT_KEY);
+    if (liveSaved !== null) storageSet(SAVED_KEY, liveSaved);
+    if (liveDefault !== null) storageSet(DEFAULT_KEY, liveDefault);
+    storageSet(marker, "1");
+  }
+
+  function addPreviewBadge() {
+    if (!IS_PREVIEW) return;
+    var row = document.querySelector(".brand-title-row");
+    if (!row || document.getElementById("preview-badge")) return;
+    var badge = document.createElement("span");
+    badge.id = "preview-badge";
+    badge.className = "preview-badge";
+    badge.textContent = "PREVIEW";
+    badge.title = "Preview version for testing changes. Saved screens here are kept separate from the live screener.";
+    row.appendChild(badge);
+    document.title = "PREVIEW · " + document.title;
+  }
+
   function loadSavedScreens() {
     savedScreens = [];
     defaultScreenId = null;
+    seedPreviewStorage();
     try {
       var parsed = JSON.parse(storageGet(SAVED_KEY) || "[]");
       if (Array.isArray(parsed)) {
@@ -1129,6 +1162,7 @@
   }
 
   function init() {
+    addPreviewBadge();
     bindEvents();
     fetch(DATA_URL + "?t=" + Date.now())
       .then(function (r) {

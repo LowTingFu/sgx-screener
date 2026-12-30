@@ -32,3 +32,45 @@ python scripts/update_cpf.py     # refresh data/cpf_stocks.json and flag rows (a
 python scripts/update_data.py    # rebuild prices/RS and re-apply the saved CPF list
 python -m http.server 8000
 ```
+
+## Preview and version control
+
+**Preview:** https://lowtingfu.github.io/sgx-screener/preview/
+
+Whatever is on the long-lived `preview` branch is published at the preview URL, and whatever is on `main` is the live site. The preview header shows a small amber **PREVIEW** badge.
+
+- **Same data as live.** The deploy copies `main`'s `data/` into `/preview/data/`, so the preview always shows the same fresh data as live. Data is only ever committed to `main`; never commit data to `preview`.
+- **Separate saved screens.** The preview keeps its own saved screens and default screen under `preview_`-prefixed browser storage keys. On the first preview visit they are copied from the live ones, and changes made in the preview never touch the live saved screens.
+- **One deploy workflow.** `.github/workflows/deploy-pages.yml` builds both: it checks out `main` into the site root and `preview` into `/preview/`, then deploys with GitHub Actions. It runs on every push to `main` or `preview`, and on manual dispatch. The daily data refresh and the weekly CPF refresh call it after they commit, because commits pushed with the workflow token do not trigger push workflows themselves.
+
+### Making a round of changes
+1. **Save a restore point.** Tag the current `main` before changing anything, e.g. `v1.1`, `v1.2`, with a one-line note:
+   ```bash
+   git checkout main && git pull
+   git tag -a v1.1 -m "SGX screener v1.1: <what this version contains>"
+   git push origin v1.1
+   gh release create v1.1 --title "v1.1" --notes "<what this version contains>"
+   ```
+2. **Build on preview.** Bring `preview` up to date with `main`, then commit the changes to `preview` and push:
+   ```bash
+   git checkout preview && git pull
+   git merge main
+   # ...make the changes...
+   git commit -am "<change>" && git push origin preview
+   ```
+3. **Check the preview URL.** The live site stays untouched while you test.
+4. **Go live.** Once the preview is approved, merge `preview` into `main` and push:
+   ```bash
+   git checkout main && git pull
+   git merge preview && git push origin main
+   ```
+
+### Reverting code to a saved version
+Restore the code files from the tag, but keep the latest data. Do not reset or force-push `main`, because that would also roll the data back.
+```bash
+git checkout main && git pull
+git restore --source v1.0 -- index.html app.js styles.css README.md scripts tests .github
+git commit -m "revert: restore screener code to v1.0 (data unchanged)"
+git push origin main
+```
+`data/` is deliberately left out of the restore, so the daily and weekly refreshes stay current. Try the revert on `preview` first if you want to check it before it goes live.
