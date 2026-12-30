@@ -1609,11 +1609,11 @@
     chgEl.className = "chart-chg " + (chg > 0 ? "pos" : chg < 0 ? "neg" : "flat");
   }
 
-  function oneYearStartIndex(dates) {
+  function rangeStartIndex(dates) {
     if (!dates.length) return 0;
     var last = new Date(dates[dates.length - 1] + "T00:00:00Z");
     var cutoff = new Date(last.getTime());
-    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
+    cutoff.setUTCMonth(cutoff.getUTCMonth() - 9);
     var cut = cutoff.toISOString().slice(0, 10);
     for (var i = 0; i < dates.length; i++) {
       if (dates[i] > cut) return i;
@@ -1655,7 +1655,7 @@
     chartState.lines.sma50.setData(lineData(dates, data.sma50));
     chartState.lines.sma200.setData(lineData(dates, data.sma200));
 
-    var from = oneYearStartIndex(dates);
+    var from = rangeStartIndex(dates);
     chartState.chart.timeScale().setVisibleLogicalRange({ from: from - 0.5, to: dates.length - 1 + 3 });
     showChartMessage("");
     updateLegend(null);
