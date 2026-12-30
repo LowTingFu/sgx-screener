@@ -366,10 +366,26 @@ def build_dataset() -> dict[str, Any]:
     return {"meta": meta, "stocks": rows}
 
 
+def apply_saved_cpf_flags(dataset: dict[str, Any]) -> None:
+    """Flag rows from the saved weekly CPF list (data/cpf_stocks.json); never fetches."""
+    from scripts.update_cpf import CPF_PATH, apply_cpf_flags, load_json
+
+    try:
+        cpf = load_json(CPF_PATH)
+    except Exception as exc:
+        print(f"[warn] could not read {CPF_PATH}: {exc}", file=sys.stderr)
+        cpf = None
+    if not cpf:
+        print(f"[warn] no saved CPF list at {CPF_PATH}; cpf flags set to false", file=sys.stderr)
+    n = apply_cpf_flags(dataset, cpf)
+    print(f"      CPF-eligible rows flagged: {n}")
+
+
 def main() -> None:
     out_path = ROOT / "data" / "sgx_screener.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     dataset = build_dataset()
+    apply_saved_cpf_flags(dataset)
     out_path.write_text(
         json.dumps(dataset, separators=(",", ":"), ensure_ascii=False),
         encoding="utf-8",

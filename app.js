@@ -20,6 +20,7 @@
     board: "all",
     sector: "all",
     search: "",
+    cpfOnly: false,
     sortKey: "rs_12m",
     sortDir: "desc",
     filtered: [],
@@ -37,7 +38,7 @@
   var SCREEN_FIELDS = [
     "preset", "near52wPct", "momentumTf", "rsnhMode",
     "assetType", "minMcapM", "minRs12m", "minRs3m", "minRs1m",
-    "minAvgVal", "board", "sector", "search", "sortKey", "sortDir"
+    "minAvgVal", "board", "sector", "search", "cpfOnly", "sortKey", "sortDir"
   ];
 
   function $(id) {
@@ -278,6 +279,9 @@
     $("board-select").value = state.board;
     $("sector-select").value = state.sector;
     $("search-input").value = state.search;
+    var cpfBtn = $("cpf-only-btn");
+    cpfBtn.classList.toggle("active", !!state.cpfOnly);
+    cpfBtn.setAttribute("aria-pressed", state.cpfOnly ? "true" : "false");
   }
 
   function selectPreset(preset) {
@@ -366,6 +370,9 @@
     if (state.search.trim()) {
       chips.push({ label: '"' + state.search.trim() + '"', clearKey: "search" });
     }
+    if (state.cpfOnly) {
+      chips.push({ label: "CPF only", clearKey: "cpfOnly" });
+    }
 
     var box = $("active-filters");
     if (!chips.length) {
@@ -400,6 +407,7 @@
         else if (k === "board") state.board = "all";
         else if (k === "sector") state.sector = "all";
         else if (k === "search") state.search = "";
+        else if (k === "cpfOnly") state.cpfOnly = false;
         syncFilterControls();
         applyAndRender();
       });
@@ -492,6 +500,7 @@
         badges += '<span class="tag tag-ccy">' + escapeHtml(s.currency) + "</span>";
       }
 
+      var cpfBadge = s.cpf ? '<span class="tag tag-cpf" title="Eligible for the CPF Investment Scheme">CPF</span>' : "";
       var subLine = [s.sector || "Unclassified", s.board].filter(Boolean).join(" · ");
       var pct52Class = s.pct_from_52w_high != null && s.pct_from_52w_high >= -5 ? "pos" : (s.pct_from_52w_high != null && s.pct_from_52w_high <= -25 ? "neg" : "flat");
 
@@ -502,7 +511,7 @@
             badges +
           "</div></td>" +
           '<td class="col-name">' +
-            '<div class="name-main" title="' + escapeHtml(s.name) + '">' + escapeHtml(s.name) + "</div>" +
+            '<div class="name-line"><span class="name-main" title="' + escapeHtml(s.name) + '">' + escapeHtml(s.name) + "</span>" + cpfBadge + "</div>" +
             '<div class="name-sub">' + escapeHtml(subLine) + "</div>" +
           "</td>" +
           '<td class="col-num">' + fmtPrice(s.close, s.currency) + "</td>" +
@@ -537,6 +546,7 @@
     state.board = "all";
     state.sector = "all";
     state.search = "";
+    state.cpfOnly = false;
     selectPreset("all");
   }
 
@@ -546,7 +556,7 @@
       "close", "rs_12m", "rs_3m", "rs_1m", "rs_new_high", "rs_nh_before_price",
       "high_52w", "pct_from_52w_high", "atr_mult_50ma", "new_52w_high",
       "chg_1d", "chg_1w", "chg_2w", "chg_1m", "chg_3m", "chg_6m", "chg_12m",
-      "market_cap_sgd", "avg_val_20d_sgd"
+      "market_cap_sgd", "avg_val_20d_sgd", "cpf"
     ];
     var lines = [cols.join(",")];
     for (var i = 0; i < state.filtered.length; i++) {
@@ -597,6 +607,7 @@
     if (cfg.minRs1m != null && (s.rs_1m == null || s.rs_1m < cfg.minRs1m)) return false;
     if (cfg.board !== "all" && s.board !== cfg.board) return false;
     if (cfg.sector !== "all" && s.sector !== cfg.sector) return false;
+    if (cfg.cpfOnly && !s.cpf) return false;
     if (q) {
       var hay = (s.code + " " + s.name + " " + (s.sgx_name || "") + " " + (s.sector || "")).toLowerCase();
       if (hay.indexOf(q) === -1) return false;
@@ -671,6 +682,7 @@
       board: raw.board || "all",
       sector: raw.sector || "all",
       search: raw.search == null ? "" : String(raw.search),
+      cpfOnly: raw.cpfOnly === true,
       sortKey: raw.sortKey || "rs_12m",
       sortDir: raw.sortDir === "asc" ? "asc" : "desc"
     };
@@ -880,6 +892,7 @@
     if (cfg.board && cfg.board !== "all") parts.push(cfg.board);
     if (cfg.sector && cfg.sector !== "all") parts.push(cfg.sector);
     if (cfg.search && String(cfg.search).trim()) parts.push('"' + String(cfg.search).trim() + '"');
+    if (cfg.cpfOnly) parts.push("CPF only");
     parts.push("Sort: " + sortLabel(cfg.sortKey) + (cfg.sortDir === "asc" ? " ▲" : " ▼"));
     return parts.join(" · ");
   }
@@ -1089,6 +1102,12 @@
 
     $("search-input").addEventListener("input", function (e) {
       state.search = e.target.value;
+      applyAndRender();
+    });
+
+    $("cpf-only-btn").addEventListener("click", function () {
+      state.cpfOnly = !state.cpfOnly;
+      syncFilterControls();
       applyAndRender();
     });
 

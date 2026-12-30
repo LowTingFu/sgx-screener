@@ -12,12 +12,15 @@ Custom dark-mode price-action & Relative Strength (RS) stock screener for Singap
 - **One-click Presets:** All SGX, Near 52W High / Breakouts (≤5% / ≤10%), Momentum Leaders (1D / 1W / 2W / 1M), and RS New High.
 - **ATR x 50MA:** Sortable "# of ATR from 50MA" column, `(close / SMA50 − 1) / (ATR14 / close)`, using a 50-day SMA and 14-day Wilder ATR. Green from 0 to 4, amber from 7 to under 10, red at 10 or more; negatives and values from 4 to 7 stay neutral.
 - **Fast Filtering:** Stocks vs. REITs & Trusts toggle, SGD-normalized Market Cap pills + custom minimum, Min 12M/3M/1M RS, 20-day Avg Daily Value, Mainboard/Catalist, Sector, search, CSV export, 60-day sparklines, and direct TradingView chart links (`SGX:<CODE>`).
-- **Auto-Updates:** GitHub Actions refreshes `data/sgx_screener.json` every weekday at 5:30 PM SGT (09:30 UTC) and supports manual `workflow_dispatch`.
+- **CPF Investment Scheme:** CPF-eligible stocks carry a small `CPF` badge next to the name. The **CPF only** toggle in the filter bar works with every preset, shows as a removable chip, is saved with saved screens (older saved screens default to off), clears with Reset, and `cpf` is included in the CSV export.
+- **Saved Screens:** Save Current Filters stores the current filters and sort as a named tab with a live count; any saved screen can be the default on page load.
+- **Auto-Updates:** GitHub Actions refreshes `data/sgx_screener.json` every weekday at 5:30 PM SGT (09:30 UTC) and supports manual `workflow_dispatch`. A separate weekly workflow refreshes the CPF list every Monday at 8:00 AM SGT (00:00 UTC) and commits only when the list changed; if the fetch fails or the list looks suspiciously small, the previous list is kept.
 
 ## Data Sources
 1. **SGX Public Securities API** — active Mainboard/Catalist stocks, REITs, and business trusts (excluding `SUSP` counters).
 2. **TradingView Singapore Scanner** — market cap (converted to SGD via live Yahoo FX), sector, and industry.
 3. **Yahoo Finance (`yfinance`)** — 18 months of daily split-adjusted, non-dividend-adjusted OHLCV for `<CODE>.SI` and `^STI`.
+4. **SGX CPF Investment Scheme list** — the JSON feed behind [SGX's CPF page](https://www.sgx.com/securities/stocks-under-cpf-investment-scheme) (`api3.sgx.com/infofeed/Apps?A=COW_App_DB&B=StocksNameByInitial&R_C=A&C_T=-1`). It lists full names without stock codes, so `scripts/update_cpf.py` maps names to codes with SGX's daily ISIN code file and writes `data/cpf_stocks.json`. Non-SGD counters are not flagged, since SGX notes that non-Singapore-dollar counters (excluding ETFs) are not CPF eligible. The daily job reads the saved list and sets `cpf` on each row.
 
 ## Local Development
 ```bash
@@ -25,6 +28,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pytest -v
-python scripts/update_data.py
+python scripts/update_cpf.py     # refresh data/cpf_stocks.json and flag rows (add --apply-only to skip fetching)
+python scripts/update_data.py    # rebuild prices/RS and re-apply the saved CPF list
 python -m http.server 8000
 ```

@@ -1,0 +1,3441 @@
+{
+ "source_page": "https://www.sgx.com/securities/stocks-under-cpf-investment-scheme",
+ "source_url": "https://api3.sgx.com/infofeed/Apps?A=COW_App_DB&B=StocksNameByInitial&R_C=A&C_T=-1",
+ "isin_source_url": "https://links.sgx.com/1.0.0/isin/1/30%20Dec%202026",
+ "fetched_at_sgt": "2026-12-30 14:01 SGT",
+ "eligible_count": 318,
+ "matched_entries": 273,
+ "matched_codes": 274,
+ "entries": [
+  {
+   "name": "9R LIMITED",
+   "market": "CATALIST",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "1Y1"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ABF SPORE BOND INDEX FUND ETF",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "ABR HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "533"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ABUNDANCE INTERNATIONAL LTD",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "541"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ACCRELIST LTD",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "QZG"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ACESIAN PARTNERS LIMITED",
+   "market": "CATALIST",
+   "sector": "Construction",
+   "codes": [
+    "5FW"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ADDVALUE TECHNOLOGIES LTD",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "A31"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ADVANCEDSYSTEMS AUTOMATION",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "ADVENTUS HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "5EF"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AEM HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "AWX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AIMS APAC REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "O5RU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AJJ MEDTECH HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "584"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ALL-LINK AIR & SEA LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "ALK"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ALPHA INTEGRATED REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "M1GU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AMCORP GLOBAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "S9B"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AMOVA SGD IG CORP BOND ETF",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "AMOVA SINGAPORE STI ETF S$A",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "AMOVA SINGAPORE STI ETF S$D",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "AMOVA-STC ASIA_XJ REIT ETF",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "ANNICA HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "JFQ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AP OIL INTERNATIONAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "5AU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "APAC REALTY LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "CLN"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASIA ENTERPRISES HOLDING LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "A55"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASIAMEDIC LIMITED",
+   "market": "CATALIST",
+   "sector": "Health and Social Services",
+   "codes": [
+    "505"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASIAN MICRO HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "585"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASIA-PACIFIC STRATEGIC INV LTD",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "5RA"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASIATIC GROUP (HOLDINGS) LTD",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5CR"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "A-SMART HOLDINGS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BQC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "A-SONIC AEROSPACE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "BTJ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASPIAL CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "A30"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ASTI HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "575"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ATLANTIC NAVIGATION HLDG(S)LTD",
+   "market": "CATALIST",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "5UL"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "AZTECH GLOBAL LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "8AZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BACUI TECHNOLOGIES INTL LTD.",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "YYB"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BAKER TECHNOLOGY LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BTP"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BANYAN TREE HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "B58"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BBR HOLDINGS (S) LTD",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "KJ5"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BENG KUANG MARINE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BEZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BEVERLY WILSHIRE LTD.",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "9QX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BHG RETAIL REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "BMGU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BLACKGOLD NATURAL RESOURCESLTD",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "BONVESTS HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "B28"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BOUSTEAD SINGAPORE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "F9D"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BRC ASIA LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BEC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BROOK CROMPTON HOLDINGS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "AWC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BUKIT SEMBAWANG ESTATES LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "B61"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "BUMITAMA AGRI LTD.",
+   "market": "MAINBOARD",
+   "sector": "Agriculture and Fishing",
+   "codes": [
+    "P8Z"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CAPITALAND ASCENDAS REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "A17U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CAPITALAND CHINA TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "AU8U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CAPITALAND INTEGRATED COMM TR",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "C38U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CAPITALAND INVESTMENT LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "9CI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CAPTII LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "AWV"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CENTURION ACCOMMODATION REIT",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "8C8U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CENTURION CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "OU8"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CFM HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5EB"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CHEMICAL INDUSTRIES (F.E.) LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "C05"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CHINA AVIATION OIL(S) CORP LTD",
+   "market": "MAINBOARD",
+   "sector": "Other Service Activities",
+   "codes": [
+    "G92"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CHINA SUNSINE CHEM HLDGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "QES"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CHUAN HUP HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "C33"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CITY DEVELOPMENTS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "C09"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CITY DEVELOPMENTS LTD NCCPS",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "COLIWOO HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "W8W"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "COMFORTDELGRO CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "C52"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "COOLAN GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Health and Social Services",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "CORDLIFE GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Health and Social Services",
+   "codes": [
+    "P8A"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CORTINA HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "C41"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "COSCO SHIPPING INTL(S) CO. LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "F83"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CREATIVE TECHNOLOGY LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "C76"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CREDIT BUREAU ASIA LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "TCU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "CSE GLOBAL LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "544"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DAIWA HOUSE LOGISTICS TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "DHLU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DARCO WATER TECHNOLOGIES LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "BLR"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DBS GROUP HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "D05"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DELFI LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "P34"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DISA LIMITED",
+   "market": "CATALIST",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "532"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DUTY FREE INTERNATIONALLIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "5SO"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "DX-TECH HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "1R6"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "EC WORLD REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "EDITION LTD.",
+   "market": "CATALIST",
+   "sector": "Agriculture and Fishing",
+   "codes": [
+    "5HG"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ELITE UK REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "MENU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ELLIPSIZ LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BIX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "EMERGING TOWNS&CITIES SING LTD",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "1C0"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ENGRO CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "S44"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ESR REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "9A4U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "EZRA HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "FAR EAST ORCHARD LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "O10"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FEDERAL INT(2000) LTD",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "BDU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FIRST REAL ESTATE INV TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "AW9U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FIRST RESOURCES LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "EB5"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FOOD EMPIRE HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "F03"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FRASER AND NEAVE, LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "F99"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FRASERS CENTREPOINT TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "J69U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FRASERS LOGISTICS & COMMERCIAL TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "BUOU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FRASERS PROPERTY LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "TQ5"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FRENCKEN GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "E28"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "FUJI OFFSET PLATES MFG LTD",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "508"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GALLANT VENTURE LTD.",
+   "market": "MAINBOARD",
+   "sector": "Electricity, Gas, Steam & Air-Con Supply",
+   "codes": [
+    "5IG"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GENTING SINGAPORE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "G13"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GEO ENERGY RESOURCES LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "RE4"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GKE CORPORATION LIMITED",
+   "market": "CATALIST",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "595"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GLOBAL INVACOM GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "QS9"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GLOBAL TESTING CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "AYN"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GOODLAND GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5PC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GRAND BANKS YACHTS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "G50"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GREAT EASTERN HLDGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "G07"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GSH CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "BDX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "GUOCOLAND LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "F17"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "H2G GREEN LIMITED",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "5AI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HALCYON AGRI CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "HAPPINESS WORLD HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "594"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HAW PAR CORP LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "H02"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HEETON HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5DP"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HG METAL MANUFACTURING LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "BTG"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HGH HOLDINGS LTD.",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5GZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HIAP HOE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5JK"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HO BEE LAND LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "H13"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HOCK LIAN SENG HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "J2T"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HONG FOK CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "H30"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HONG LAI HUAT GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "CTO"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HONG LEONG ASIA LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "H22"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HONG LEONG FINANCE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "S41"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HOSEN GROUP LTD",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "5EV"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HOTEL GRAND CENTRAL LTD",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "H18"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HOTEL PROPERTIES LTD",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "H15"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HOTEL ROYAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "H12"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HRNETGROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "CHZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HS OPTIMUS HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "504"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "HYFLUX 6% CUM PREF CLASS A 10",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "HYFLUX LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "IFAST CORPORATION LTD.",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "AIY"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "IFS CAPITAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "I49"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "INCREDIBLE HOLDINGS LTD.",
+   "market": "CATALIST",
+   "sector": "Admin and Support Service Activities",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "INDOFOOD AGRI RESOURCES LTD.",
+   "market": "MAINBOARD",
+   "sector": "Agriculture and Fishing",
+   "codes": [
+    "5JS"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "IREIT GLOBAL",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "UD1U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ISDN HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "I07"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "JARDINE MATHESON SEA LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "C07"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "JB FOODS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BEW"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "JEP HOLDINGS LTD.",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "1J4"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KEPPEL DC REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "AJBU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KEPPEL LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BN4"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KEPPEL REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "K71U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KHEN ENERGY LIMITED",
+   "market": "CATALIST",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "YSV"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KHONG GUAN LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "K03"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KING WAN CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "554"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KINGSMEN CREATIVES LTD",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "5MZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KODA LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BJZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KOH BROTHERS ECO ENGG LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "5HV"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KOH BROTHERS GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "K75"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KOP LIMITED",
+   "market": "CATALIST",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5I1"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KOYO INTERNATIONAL LIMITED",
+   "market": "CATALIST",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "5OC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KSH HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "ER0"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "KTMG LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "XCF"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "LANDMARK REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "D5IU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "LENDLEASE GLOBAL COMMERCIAL REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "JYEU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "LHN LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "41O"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "LHT HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BEI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "LUM CHANG HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "L19"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MAPLETREE INDUSTRIAL TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "ME8U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MAPLETREE LOGISTICS TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "M44U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MAPLETREE PANASIA COM TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "N2IU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MARCO POLO MARINE LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "5LY"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MDR LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "Y3D"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MEGACHEM LIMITED",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "5DS"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MERCURIUS CAP INVESTMENT LTD",
+   "market": "CATALIST",
+   "sector": "Real Estate Activities",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "META HEALTH LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5DX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "METRO HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "M01"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MICRO-MECHANICS (HOLDINGS) LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "5DD"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MONEYMAX FINANCIAL SERVICESLTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "5WJ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MTQ CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "M05"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MULTI-CHEM LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "AWZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "MYP LTD.",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "F86"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "N522100N 270901",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "N523100W 280801",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "N524100X 290401",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "N525100T 300401",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "N526100H 311101",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NA12100N 420401",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NA16100H 460301",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NA20100F 500301",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NA21200W 511001",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NA24300E 540601",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NAM LEE PRESSED METAL INDS LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "G0I"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NANOFILM TECHNOLOGIES INTL LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "MZH"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NATURAL COOL HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Electricity, Gas, Steam & Air-Con Supply",
+   "codes": [
+    "5IF"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NC22300W 720801",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NERATELECOMMUNICATIONS LTD",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "N01"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NET PACIFIC HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "5QY"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NEW TOYO INT HLDGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "N08"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NEW WAVE HOLDINGS LTD.",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5FX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NOEL GIFTS INTERNATIONAL LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "543"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NORDIC GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "MR7"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NSL LTD.",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "N02"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "NX18100A 280501",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NX21100N 310701",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NX22100W 320801",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NX24100T 340501",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NX25100H 350301",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NY14100E 290701",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NY25200N 400701",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ07100S 270301",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ10100F 300901",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ13100V 330901",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ16100X 360801",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ19100S 390701",
+   "market": "GLOBALQUOTE",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "NZ26300E 460801",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "OKP HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "5CF"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "OLAM GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "VC2"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "OLD CHANG KEE LTD.",
+   "market": "CATALIST",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "5ML"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "OUE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "LJ3"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "OUE REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "TS0U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "OVERSEA-CHINESE BANKING CORP",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "O39"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PACIFIC CENTURY REGIONAL DEVTS",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "P15"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PACIFIC RADIANCE LTD",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "RXS"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PAN-UNITED CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "P52"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PARKWAYLIFE REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "C2PU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PENGUIN INTERNATIONAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BTM"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PHARMESIS INTERNATIONAL LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BFK"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PNE INDUSTRIES LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "BDA"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "POLARIS LTD.",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5BI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "POLLUX PROPERTIES LTD.",
+   "market": "CATALIST",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5AE"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "POWERMATIC DATA SYSTEMS LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "BCY"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PROGEN HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Construction",
+   "codes": [
+    "583"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PROPNEX LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "OYY"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PROSPERA GLOBAL LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5HH"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PROSPERCAP CORPORATION LTD",
+   "market": "CATALIST",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "PPC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "PSC CORPORATION LTD.",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "DM0"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "Q & M DENTAL GROUP (S) LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Health and Social Services",
+   "codes": [
+    "QC7"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "QAF LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "Q01"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "RAFFLES EDUCATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Education",
+   "codes": [
+    "NR7"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "RAFFLES MEDICAL GROUP LTD",
+   "market": "MAINBOARD",
+   "sector": "Health and Social Services",
+   "codes": [
+    "BSL"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "REX INTERNATIONAL HOLDING LTD",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "5WH"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "RH PETROGAS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "T13"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "RICH CAPITAL HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "1U8"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "RIVERSTONE HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "AP4"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SAMUDERA SHIPPING LINE LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "S56"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SANTAK HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "580"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SAPPHIRE CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "BRD"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SASSEUR REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "CRPU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SATS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "S58"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SBS TRANSIT LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "S61"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SEATRIUM LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "5E2"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SEMBCORP INDUSTRIES LTD",
+   "market": "MAINBOARD",
+   "sector": "Electricity, Gas, Steam & Air-Con Supply",
+   "codes": [
+    "U96"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SEVENS ATELIER LIMITED",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "5EW"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SHANAYA LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "SES"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SHENG SIONG GROUP LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "OV8"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SHS HOLDINGS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "566"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SIA ENGINEERING CO LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "S59"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SIIC ENVIRONMENT HOLDINGS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Water, Sewerage, Waste Mgt & Remediation",
+   "codes": [
+    "BHK"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SIN HENG HEAVY MACHINERY LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "BKA"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SING HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "5IC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SING INVESTMENTS & FINANCE LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "S35"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE AIRLINES LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "C6L"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE EXCHANGE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "S68"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE LAND GROUP LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "U06"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE POST LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "S08"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE SHIPPING CORP LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "S19"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPORE TECH ENGINEERING LTD",
+   "market": "MAINBOARD",
+   "sector": "Prof, Scientific & Technical Activities",
+   "codes": [
+    "S63"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGAPURA FINANCE LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "S23"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINGTEL",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "Z74",
+    "Z77"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SINO GRANDNESS FOOD IND GP LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "SITRA HOLDINGS (INTL) LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5LE"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SOILBUILD CONSTRUCTION GRPLTD",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "ZQM"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SOON LIAN HOLDINGS LIMITED",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5MD"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SOUP HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "5KI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SOUTHERN PACKAGING GROUP LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BQP"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SPDR GOLD SHARES",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "SS SPDR STI ETF",
+   "market": "MAINBOARD",
+   "sector": "",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "STAMFORD LAND CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Admin and Support Service Activities",
+   "codes": [
+    "H07"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "STAMFORD TYRES CORPORATIONLTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "S29"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "STARHILL GLOBAL REIT",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "P40U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "STARHUB LTD",
+   "market": "MAINBOARD",
+   "sector": "Information and Communications",
+   "codes": [
+    "CC3"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "STRACO CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Arts, Entertainment and Recreation",
+   "codes": [
+    "S85"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "STRAITS TRADING CO. LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "S20"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SUNRIGHT LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "S71"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SUNRISE SHARES HOLDINGS LTD.",
+   "market": "CATALIST",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "581"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SUNTEC REAL ESTATE INV TRUST",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "T82U"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "SUTL ENTERPRISE LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Arts, Entertainment and Recreation",
+   "codes": [
+    "BHU"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TA CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "PA3"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TAI SIN ELECTRIC LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "500"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TAT SENG PACKAGING GROUP LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "T12"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "THAKRAL CORPORATION LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "AWI"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "THE HOUR GLASS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "AGS"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "THOMSON MEDICAL GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Health and Social Services",
+   "codes": [
+    "A50"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TIH LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "T55"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TIONG WOON CORP HOLDING LTD",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "BQM"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TRIYARDS HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "TSH CORPORATION LTD",
+   "market": "CATALIST",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "KUH"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TUAN SING HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "T24"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "TUNG LOK RESTAURANTS(2000) LTD",
+   "market": "CATALIST",
+   "sector": "Accommodation & Food Service Activities",
+   "codes": [
+    "540"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UMS INTEGRATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "558"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UNI-ASIA GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "CHJ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UNION STEEL HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Wholesale and Retail Trade",
+   "codes": [
+    "ZB9"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UNITED OVERSEAS BANK LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "U11"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UNITED OVERSEAS INSURANCE LTD",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "U13"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UNIVERSAL RESOURCE & SVCS LTD",
+   "market": "MAINBOARD",
+   "sector": "Mining and Quarrying",
+   "codes": [],
+   "match": "isin"
+  },
+  {
+   "name": "UOB-KAY HIAN HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "U10"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "UOL GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "U14"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "VALLIANZ HOLDINGS LTD",
+   "market": "CATALIST",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "WPC"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "VALUEMAX GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "T6I"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "VENTURE CORPORATION LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "V03"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "VIBRANT GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Transportation and Storage",
+   "codes": [
+    "BIP"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "VICOM LTD.",
+   "market": "MAINBOARD",
+   "sector": "Other Service Activities",
+   "codes": [
+    "WJP"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "WEE HUR HOLDINGS LTD.",
+   "market": "MAINBOARD",
+   "sector": "Construction",
+   "codes": [
+    "E3B"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "WILMAR INTERNATIONAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "F34"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "WILTON RESOURCES CORP LIMITED",
+   "market": "CATALIST",
+   "sector": "Mining and Quarrying",
+   "codes": [
+    "5F7"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "WING TAI HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "W05"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "WORLD PRECISION MACHINERY LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "B49"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YAMADA GREEN RESOURCES LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Agriculture and Fishing",
+   "codes": [
+    "BJV"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YANGZIJIANG FINANCIAL HOLDING LTD.",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "YF8"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YANGZIJIANG MARITIME",
+   "market": "MAINBOARD",
+   "sector": "Financial and Insurance Activities",
+   "codes": [
+    "8YZ"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YANGZIJIANG SHIPBLDG HLDGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BS6"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YANLORD LAND GROUP LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "Z25"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YEO HIAP SENG LTD",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "Y03"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YHI INTERNATIONAL LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BPF"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YING LI INTL REAL ESTATE LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "5DM"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YOMA STRATEGIC HOLDINGS LTD",
+   "market": "MAINBOARD",
+   "sector": "Real Estate Activities",
+   "codes": [
+    "Z59"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "YONGMAO HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "sector": "Manufacturing",
+   "codes": [
+    "BKX"
+   ],
+   "match": "isin"
+  },
+  {
+   "name": "ZHONGXIN FRUIT AND JUICE LTD",
+   "market": "CATALIST",
+   "sector": "Manufacturing",
+   "codes": [
+    "5EG"
+   ],
+   "match": "isin"
+  }
+ ],
+ "codes": [
+  "1C0",
+  "1J4",
+  "1R6",
+  "1U8",
+  "1Y1",
+  "41O",
+  "500",
+  "504",
+  "505",
+  "508",
+  "532",
+  "533",
+  "540",
+  "541",
+  "543",
+  "544",
+  "554",
+  "558",
+  "566",
+  "575",
+  "580",
+  "581",
+  "583",
+  "584",
+  "585",
+  "594",
+  "595",
+  "5AE",
+  "5AI",
+  "5AU",
+  "5BI",
+  "5CF",
+  "5CR",
+  "5DD",
+  "5DM",
+  "5DP",
+  "5DS",
+  "5DX",
+  "5E2",
+  "5EB",
+  "5EF",
+  "5EG",
+  "5EV",
+  "5EW",
+  "5F7",
+  "5FW",
+  "5FX",
+  "5GZ",
+  "5HG",
+  "5HH",
+  "5HV",
+  "5I1",
+  "5IC",
+  "5IF",
+  "5IG",
+  "5JK",
+  "5JS",
+  "5KI",
+  "5LE",
+  "5LY",
+  "5MD",
+  "5ML",
+  "5MZ",
+  "5OC",
+  "5PC",
+  "5QY",
+  "5RA",
+  "5SO",
+  "5UL",
+  "5WH",
+  "5WJ",
+  "8AZ",
+  "8C8U",
+  "8YZ",
+  "9A4U",
+  "9CI",
+  "9QX",
+  "A17U",
+  "A30",
+  "A31",
+  "A50",
+  "A55",
+  "AGS",
+  "AIY",
+  "AJBU",
+  "ALK",
+  "AP4",
+  "AU8U",
+  "AW9U",
+  "AWC",
+  "AWI",
+  "AWV",
+  "AWX",
+  "AWZ",
+  "AYN",
+  "B28",
+  "B49",
+  "B58",
+  "B61",
+  "BCY",
+  "BDA",
+  "BDU",
+  "BDX",
+  "BEC",
+  "BEI",
+  "BEW",
+  "BEZ",
+  "BFK",
+  "BHK",
+  "BHU",
+  "BIP",
+  "BIX",
+  "BJV",
+  "BJZ",
+  "BKA",
+  "BKX",
+  "BLR",
+  "BMGU",
+  "BN4",
+  "BPF",
+  "BQC",
+  "BQM",
+  "BQP",
+  "BRD",
+  "BS6",
+  "BSL",
+  "BTG",
+  "BTJ",
+  "BTM",
+  "BTP",
+  "BUOU",
+  "C05",
+  "C07",
+  "C09",
+  "C2PU",
+  "C33",
+  "C38U",
+  "C41",
+  "C52",
+  "C6L",
+  "C76",
+  "CC3",
+  "CHJ",
+  "CHZ",
+  "CLN",
+  "CRPU",
+  "CTO",
+  "D05",
+  "D5IU",
+  "DHLU",
+  "DM0",
+  "E28",
+  "E3B",
+  "EB5",
+  "ER0",
+  "F03",
+  "F17",
+  "F34",
+  "F83",
+  "F86",
+  "F99",
+  "F9D",
+  "G07",
+  "G0I",
+  "G13",
+  "G50",
+  "G92",
+  "H02",
+  "H07",
+  "H12",
+  "H13",
+  "H15",
+  "H18",
+  "H22",
+  "H30",
+  "I07",
+  "I49",
+  "J2T",
+  "J69U",
+  "JFQ",
+  "JYEU",
+  "K03",
+  "K71U",
+  "K75",
+  "KJ5",
+  "KUH",
+  "L19",
+  "LJ3",
+  "M01",
+  "M05",
+  "M1GU",
+  "M44U",
+  "ME8U",
+  "MENU",
+  "MR7",
+  "MZH",
+  "N01",
+  "N02",
+  "N08",
+  "N2IU",
+  "NR7",
+  "O10",
+  "O39",
+  "O5RU",
+  "OU8",
+  "OV8",
+  "OYY",
+  "P15",
+  "P34",
+  "P40U",
+  "P52",
+  "P8A",
+  "P8Z",
+  "PA3",
+  "PPC",
+  "Q01",
+  "QC7",
+  "QES",
+  "QS9",
+  "QZG",
+  "RE4",
+  "RXS",
+  "S08",
+  "S19",
+  "S20",
+  "S23",
+  "S29",
+  "S35",
+  "S41",
+  "S44",
+  "S56",
+  "S58",
+  "S59",
+  "S61",
+  "S63",
+  "S68",
+  "S71",
+  "S85",
+  "S9B",
+  "SES",
+  "T12",
+  "T13",
+  "T24",
+  "T55",
+  "T6I",
+  "T82U",
+  "TCU",
+  "TQ5",
+  "TS0U",
+  "U06",
+  "U10",
+  "U11",
+  "U13",
+  "U14",
+  "U96",
+  "UD1U",
+  "V03",
+  "VC2",
+  "W05",
+  "W8W",
+  "WJP",
+  "WPC",
+  "XCF",
+  "Y03",
+  "Y3D",
+  "YF8",
+  "YSV",
+  "YYB",
+  "Z25",
+  "Z59",
+  "Z74",
+  "Z77",
+  "ZB9",
+  "ZQM"
+ ],
+ "unmatched": [
+  {
+   "name": "ABF SPORE BOND INDEX FUND ETF",
+   "market": "MAINBOARD",
+   "codes": [
+    "A35"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "ADVANCEDSYSTEMS AUTOMATION",
+   "market": "CATALIST",
+   "codes": [
+    "WJ9"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "AMOVA SGD IG CORP BOND ETF",
+   "market": "MAINBOARD",
+   "codes": [
+    "MBH"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "AMOVA SINGAPORE STI ETF S$A",
+   "market": "MAINBOARD",
+   "codes": [
+    "GAB"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "AMOVA SINGAPORE STI ETF S$D",
+   "market": "MAINBOARD",
+   "codes": [
+    "G3B"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "AMOVA-STC ASIA_XJ REIT ETF",
+   "market": "MAINBOARD",
+   "codes": [
+    "CFA",
+    "COI"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "BLACKGOLD NATURAL RESOURCESLTD",
+   "market": "CATALIST",
+   "codes": [
+    "41H"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "CITY DEVELOPMENTS LTD NCCPS",
+   "market": "MAINBOARD",
+   "codes": [
+    "C70"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "COOLAN GROUP LIMITED",
+   "market": "MAINBOARD",
+   "codes": [
+    "BMT"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "EC WORLD REIT",
+   "market": "MAINBOARD",
+   "codes": [
+    "BWCU"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "EZRA HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "codes": [
+    "5DN"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "HALCYON AGRI CORPORATION LTD",
+   "market": "MAINBOARD",
+   "codes": [
+    "5VJ"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "HYFLUX 6% CUM PREF CLASS A 10",
+   "market": "MAINBOARD",
+   "codes": [
+    "N2H"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "HYFLUX LTD",
+   "market": "MAINBOARD",
+   "codes": [
+    "600"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "INCREDIBLE HOLDINGS LTD.",
+   "market": "CATALIST",
+   "codes": [
+    "RDR"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "MERCURIUS CAP INVESTMENT LTD",
+   "market": "CATALIST",
+   "codes": [
+    "5RF"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "N522100N 270901",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "EJUS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "N523100W 280801",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "SHVS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "N524100X 290401",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "FYFS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "N525100T 300401",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "GEXS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "N526100H 311101",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "QVNS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NA12100N 420401",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "PH1S"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NA16100H 460301",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "BJGS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NA20100F 500301",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "ZL8S"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NA21200W 511001",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "ZFGS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NA24300E 540601",
+   "market": "MAINBOARD",
+   "codes": [
+    "9W8B"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NC22300W 720801",
+   "market": "MAINBOARD",
+   "codes": [
+    "MOFB"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NX18100A 280501",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "CMGS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NX21100N 310701",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "RXYS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NX22100W 320801",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "EAPS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NX24100T 340501",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "STTS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NX25100H 350301",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "R87S"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NY14100E 290701",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "T8FS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NY25200N 400701",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "EUTS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ07100S 270301",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "7QQS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ10100F 300901",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "OL9S"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ13100V 330901",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "R1NS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ16100X 360801",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "BJIS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ19100S 390701",
+   "market": "GLOBALQUOTE",
+   "codes": [
+    "8YLS"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "NZ26300E 460801",
+   "market": "MAINBOARD",
+   "codes": [
+    "ZFOB"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "SINO GRANDNESS FOOD IND GP LTD",
+   "market": "MAINBOARD",
+   "codes": [
+    "T4B"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "SPDR GOLD SHARES",
+   "market": "MAINBOARD",
+   "codes": [
+    "O87",
+    "GSD"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "SS SPDR STI ETF",
+   "market": "MAINBOARD",
+   "codes": [
+    "ES3"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "TRIYARDS HOLDINGS LIMITED",
+   "market": "MAINBOARD",
+   "codes": [
+    "RC5"
+   ],
+   "reason": "not in screener universe"
+  },
+  {
+   "name": "UNIVERSAL RESOURCE & SVCS LTD",
+   "market": "MAINBOARD",
+   "codes": [
+    "BGO"
+   ],
+   "reason": "not in screener universe"
+  }
+ ],
+ "excluded_non_sgd": [
+  {
+   "name": "AEM HOLDINGS LTD",
+   "code": "XWA",
+   "currency": "USD"
+  },
+  {
+   "name": "ELITE UK REIT",
+   "code": "MXNU",
+   "currency": "GBP"
+  },
+  {
+   "name": "IREIT GLOBAL",
+   "code": "8U7U",
+   "currency": "EUR"
+  }
+ ]
+}
