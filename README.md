@@ -74,3 +74,4 @@ git commit -m "revert: restore screener code to v1.0 (data unchanged)"
 git push origin main
 ```
 `data/` is deliberately left out of the restore, so the daily and weekly refreshes stay current. Try the revert on `preview` first if you want to check it before it goes live.
+<!-- preview deploy check -->
