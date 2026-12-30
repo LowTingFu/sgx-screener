@@ -1567,4 +1567,6 @@ html, body {
 }
 
 .tab-star { display: inline-flex; align-items: center; }
-.pin-icon { display: inline-block; vertical-align: -1px; transform: rotate(35deg); }
+.pin-icon { display: inline-block; vertical-align: -2px; width: 14px; height: 14px; }
+.tab-star { color: var(--accent); }
+.saved-manage .is-default { color: var(--accent); border-color: rgba(56, 189, 248, 0.45); background: var(--accent-soft); }
