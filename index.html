@@ -46,6 +46,9 @@
         <button class="preset-tab" data-preset="rsnh" role="tab" aria-selected="false" type="button">
           RS New High <span class="tab-count" id="tab-count-rsnh">--</span>
         </button>
+        <button class="preset-tab watchlist-tab" id="watchlist-tab" data-preset="watchlist" role="tab" aria-selected="false" type="button" title="Show only stocks in your watchlist">
+          <span class="watchlist-tab-star" aria-hidden="true">★</span> Watchlist <span class="tab-count" id="tab-count-watchlist">0</span>
+        </button>
       </div>
 
       <div id="preset-subcontrols" class="preset-subcontrols"></div>
@@ -130,6 +133,7 @@
       </div>
     </section>
 
+    <div class="cards-row" id="cards-row">
     <main class="table-card">
       <div class="results-bar" id="results-bar" aria-live="polite">
         <div class="results-count-wrap">
@@ -143,7 +147,8 @@
         <table class="screener-table" id="screener-table">
           <thead>
             <tr>
-              <th class="col-ticker sticky-col sortable" data-sort="code">Ticker</th>
+              <th class="col-star sticky-col" aria-label="Watchlist"><span aria-hidden="true">★</span></th>
+              <th class="col-ticker sticky-col-2 sortable" data-sort="code">Ticker</th>
               <th class="col-name sortable" data-sort="name">Name / Sector</th>
               <th class="col-num sortable" data-sort="close">Price</th>
               <th class="col-rs sortable" data-sort="rs_12m" title="IBD-style weighted 12M RS (40% recent Q, 20% prior 3 Qs), ranked 1-99">12M RS</th>
@@ -163,12 +168,42 @@
             </tr>
           </thead>
           <tbody id="table-body">
-            <tr><td colspan="17" class="loading-cell">Loading SGX screener data...</td></tr>
+            <tr><td colspan="18" class="loading-cell">Loading SGX screener data...</td></tr>
           </tbody>
         </table>
       </div>
       <div id="empty-state" class="empty-state hidden"></div>
     </main>
+
+    <div class="split-divider" id="split-divider" role="separator" aria-orientation="vertical" aria-label="Resize the stocks and chart cards" tabindex="0" title="Drag to resize · double-click to reset"><span class="split-grip" aria-hidden="true"></span></div>
+
+    <aside class="chart-card" id="chart-card" aria-label="Stock chart">
+      <div class="chart-head" id="chart-head">
+        <div class="chart-title-row">
+          <a class="chart-code" id="chart-code" href="#" target="_blank" rel="noopener noreferrer" title="Open on TradingView">--</a>
+          <span class="chart-name" id="chart-name"></span>
+          <span class="chart-badges" id="chart-badges"></span>
+        </div>
+        <div class="chart-quote-row">
+          <span class="chart-price" id="chart-price">--</span>
+          <span class="chart-chg" id="chart-chg"></span>
+          <span class="chart-range-label">Daily · 1Y</span>
+        </div>
+        <div class="chart-legend" id="chart-legend">
+          <span class="legend-item legend-ema10"><i></i>EMA 10 <b data-legend="ema10">--</b></span>
+          <span class="legend-item legend-ema21"><i></i>EMA 21 <b data-legend="ema21">--</b></span>
+          <span class="legend-item legend-sma50"><i></i>SMA 50 <b data-legend="sma50">--</b></span>
+          <span class="legend-item legend-sma200"><i></i>SMA 200 <b data-legend="sma200">--</b></span>
+          <span class="legend-item legend-vol"><i></i>Vol <b data-legend="vol">--</b></span>
+        </div>
+      </div>
+      <div class="chart-body" id="chart-body">
+        <div class="chart-host" id="chart-host"></div>
+        <div class="chart-message" id="chart-message">Loading chart...</div>
+      </div>
+      <div class="chart-foot">Chart data: Yahoo Finance daily prices (split-adjusted), same source as the screener · scroll to zoom, drag to pan</div>
+    </aside>
+    </div>
 
     <footer class="footer">
       <span>Data from SGX (incl. CPF Investment Scheme list), TradingView and Yahoo Finance</span>
@@ -204,6 +239,7 @@
     </div>
   </div>
 
+  <script src="vendor/lightweight-charts.standalone.production.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
