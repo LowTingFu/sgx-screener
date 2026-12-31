@@ -3,6 +3,7 @@ name: Deploy Pages (live + preview)
 # Publishes main at https://lowtingfu.github.io/sgx-screener/
 # and the preview branch at https://lowtingfu.github.io/sgx-screener/preview/
 # The preview always gets main's data/ so it shows the same fresh data as live.
+# Chart files come from the chart-data branch and are placed at history/ and preview/history/.
 #
 # Pushes made by the daily/weekly data workflows use GITHUB_TOKEN, which does not
 # trigger "push" workflows, so those workflows call this one with workflow_dispatch.
@@ -40,6 +41,14 @@ jobs:
           ref: preview
           path: preview
 
+      - name: Check out chart-data (daily chart files for the chart card)
+        # Missing branch is tolerated: the site still deploys, charts just show no data.
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: chart-data
+          path: chart-data
+
       - name: Assemble site
         run: |
           set -euo pipefail
@@ -50,6 +59,16 @@ jobs:
           rsync -a --exclude .git --exclude data preview/ _site/preview/
           rm -rf _site/preview/data
           cp -a main/data _site/preview/data
+          # Chart files live on the chart-data branch (replaced daily); serve them at
+          # history/ on live and preview/history/ on preview so app.js paths keep working.
+          if [ -d chart-data/history ]; then
+            rm -rf _site/history _site/preview/history
+            cp -a chart-data/history _site/history
+            cp -a chart-data/history _site/preview/history
+            echo "Chart files: $(ls _site/history | wc -l) live, $(ls _site/preview/history | wc -l) preview"
+          else
+            echo "::warning::chart-data branch not available; charts will have no price history."
+          fi
           touch _site/.nojekyll
           echo "Live root from main:    $(git -C main rev-parse --short HEAD)"
           echo "Preview from preview:  $(git -C preview rev-parse --short HEAD)"

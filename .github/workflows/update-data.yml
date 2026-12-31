@@ -32,19 +32,48 @@ jobs:
       - name: Commit updated data if changed
         id: commit
         run: |
-          if [ -n "$(git status --porcelain data/sgx_screener.json history)" ]; then
+          if [ -n "$(git status --porcelain data/sgx_screener.json)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
             git config user.name "sgx-screener-bot"
             git config user.email "sgx-screener-bot@users.noreply.github.com"
-            git add data/sgx_screener.json history
+            git add data/sgx_screener.json
             git commit -m "data: refresh SGX screener $(date -u +%F)"
             git pull --rebase
             git push
           else
             echo "No data changes."
           fi
+      - name: Replace the chart-data branch with today's chart files
+        id: charts
+        run: |
+          # history/ is gitignored on main. It lives only on the orphan branch
+          # chart-data, which always holds exactly one commit, so the repo does
+          # not keep a new ~11 MB copy of the chart files every day.
+          set -euo pipefail
+          if [ ! -d history ] || [ -z "$(ls -A history)" ]; then
+            echo "No chart files in history/; leaving chart-data unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          export GIT_INDEX_FILE="$(mktemp -u)"
+          git add -f history
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE
+          old=""
+          if git fetch --depth=1 origin chart-data 2>/dev/null; then
+            old=$(git rev-parse 'FETCH_HEAD^{tree}')
+          fi
+          if [ "$tree" = "$old" ]; then
+            echo "Chart files unchanged."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          commit=$(git -c user.name="sgx-screener-bot" -c user.email="sgx-screener-bot@users.noreply.github.com" \
+            commit-tree "$tree" -m "chart data: refresh SGX chart files $(date -u +%F)")
+          git push --force origin "$commit:refs/heads/chart-data"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Redeploy live and preview with the fresh data
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || steps.charts.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-pages.yml --ref main
